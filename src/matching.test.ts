@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { isCorrectGuess, matchesTitle, normalize } from './matching';
 import { riddles, type Riddle } from './riddles';
 
-const riddle = (id: string): Riddle => {
-  const found = riddles.find((r) => r.id === id);
-  if (!found) throw new Error(`missing riddle ${id}`);
+const riddle = (originalTitle: string): Riddle => {
+  const found = riddles.find((r) => r.title[0] === originalTitle);
+  if (!found) throw new Error(`missing riddle ${originalTitle}`);
   return found;
 };
 
@@ -61,18 +61,18 @@ describe('matchesTitle', () => {
 
 describe('isCorrectGuess', () => {
   it('accepts any accepted answer of the riddle', () => {
-    const shining = riddle('the-shining');
+    const shining = riddle('The Shining');
     expect(isCorrectGuess('The Shining', shining)).toBe(true);
     expect(isCorrectGuess('shining', shining)).toBe(true);
     expect(isCorrectGuess('Titanic', shining)).toBe(false);
 
-    const ponyo = riddle('gake-no-ue-no-ponyo');
+    const ponyo = riddle('Gake no ue no Ponyo');
     expect(isCorrectGuess('Ponyo', ponyo)).toBe(true);
     expect(isCorrectGuess('ponyo sur la falaise', ponyo)).toBe(true);
   });
 
   it('accepts French titles', () => {
-    expect(isCorrectGuess('Le seigneur des anneaux', riddle('the-lord-of-the-rings'))).toBe(true);
-    expect(isCorrectGuess('retour vers le futur', riddle('back-to-the-future'))).toBe(true);
+    expect(isCorrectGuess('Le seigneur des anneaux', riddle('The Lord of the Rings'))).toBe(true);
+    expect(isCorrectGuess('retour vers le futur', riddle('Back to the Future'))).toBe(true);
   });
 });

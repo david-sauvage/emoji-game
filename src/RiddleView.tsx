@@ -7,8 +7,8 @@ import { gridHref, riddleHref } from './route';
 interface Props {
   riddle: Riddle;
   solved: boolean;
-  onSolve: (id: string) => void;
-  nextId: string | null;
+  onSolve: (id: number) => void;
+  nextId: number | null;
   t: Messages;
 }
 

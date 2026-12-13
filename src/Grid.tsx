@@ -9,7 +9,7 @@ export interface Filters {
 
 interface Props {
   riddles: Riddle[];
-  solved: Set<string>;
+  solved: Set<number>;
   filters: Filters;
   onFiltersChange: (filters: Filters) => void;
   onOpen: () => void;

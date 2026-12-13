@@ -4,8 +4,8 @@ export const RIDDLE_TYPES = ['Movie', 'TvShow', 'Game'] as const;
 export type RiddleType = (typeof RIDDLE_TYPES)[number];
 
 export interface Riddle {
-  /** Fixed identifier: never changes, even if the title is corrected. Progress is keyed on it. */
-  id: string;
+  /** Fixed number: never changes or gets reused. Progress is keyed on it, and it shows in the URL, so it must reveal nothing of the answer. */
+  id: number;
   /** Accepted answers; the first one is the original title. */
   title: string[];
   emojis: string;

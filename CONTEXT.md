@@ -11,8 +11,8 @@ Une œuvre à deviner, représentée par une suite d'emojis, avec son type, son 
 _Avoid_: question, puzzle, quiz
 
 **Identifiant d'énigme**:
-Identifiant fixe d'une énigme, attribué une fois pour toutes ; il ne dépend jamais de sa position dans la liste.
-_Avoid_: index, numéro
+Numéro fixe d'une énigme, attribué une fois pour toutes et jamais réutilisé ; il ne dépend pas de sa position dans la liste et ne révèle rien de la réponse.
+_Avoid_: index, slug
 
 **Réponses acceptées**:
 L'ensemble des titres qui valident une énigme (titre original, traductions, variantes courantes).

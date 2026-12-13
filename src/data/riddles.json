@@ -1,1315 +1,1315 @@
 [
   {
-    "id": "e-t-the-extra-terrestrial",
+    "id": 1,
     "title": ["E.T. the Extra-Terrestrial", "ET", "E.T.", "E.T. l'extra-terrestre"],
     "emojis": "🌚🚲",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "interstellar",
+    "id": 2,
     "title": ["Interstellar"],
     "emojis": "🚀🕳🕢🌊",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "the-shining",
+    "id": 3,
     "title": ["The Shining", "Shining"],
     "emojis": "🏨🛁🪓👯‍♀️",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "buffy-the-vampire-slayer",
+    "id": 4,
     "title": ["Buffy the Vampire Slayer", "Buffy contre les vampires"],
     "emojis": "🪦👱🏻‍♀️🧛🏻‍♂️",
     "author": "David",
     "type": "TvShow"
   },
   {
-    "id": "kill-bill",
+    "id": 5,
     "title": ["Kill Bill"],
     "emojis": "👰🏼‍♀️⚔️🟡⚫",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "the-hangover",
+    "id": 6,
     "title": ["The Hangover", "Very bad trip"],
     "emojis": "👰‍♀️👶🐯🎰",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "jumanji",
+    "id": 7,
     "title": ["Jumanji"],
     "emojis": "🕷🦏🧔‍♂️🎲",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "bojack-horseman",
+    "id": 8,
     "title": ["Bojack Horseman"],
     "emojis": "🐴😔📺🐶😁",
     "author": "David",
     "type": "TvShow"
   },
   {
-    "id": "fight-club",
+    "id": 9,
     "title": ["Fight Club"],
     "emojis": "👨🏻👨🏼‍🦱🧼👊🏻🤯",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "the-office",
+    "id": 10,
     "title": ["The Office"],
     "emojis": "🧑🏻‍💼📑🍵",
     "author": "David",
     "type": "TvShow"
   },
   {
-    "id": "alien",
+    "id": 11,
     "title": ["Alien", "Alien - Le 8ème passager"],
     "emojis": "👩🏻👽😱",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "star-wars",
+    "id": 12,
     "title": ["Star Wars", "La Guerre des étoiles"],
     "emojis": "☀️☀️👸🏻🤖🪐🥋⚔️🔫",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "six-feet-under",
+    "id": 13,
     "title": ["Six Feet Under", "Six pieds sous terre"],
     "emojis": "⚰️🏳️‍🌈🤵‍♂️",
     "author": "David",
     "type": "TvShow"
   },
   {
-    "id": "the-lord-of-the-rings",
+    "id": 14,
     "title": ["The Lord of the Rings", "Le Seigneur des anneaux"],
     "emojis": "🏡💍🚶🚶⛰️🔥",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "green-book",
+    "id": 15,
     "title": ["Green Book", "Green Book: Sur les routes du Sud"],
     "emojis": "👨👨🏾📗🚗🇺🇸",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "sex-and-the-city",
+    "id": 16,
     "title": ["Sex and the City"],
     "emojis": "💅🍸🗽",
     "author": "Anne-Lise",
     "type": "TvShow"
   },
   {
-    "id": "forrest-gump",
+    "id": 17,
     "title": ["Forrest Gump"],
     "emojis": "🪑🏃‍♂️🏓🦐",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "ocean-s-eleven",
+    "id": 18,
     "title": ["Ocean's Eleven"],
     "emojis": "👨🏻👩‍🦰👨👨🏻👨🏻👨🏿👴🏻👨🏿👨🏻👨🏻👨🏻🎰💸💰",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "back-to-the-future",
+    "id": 19,
     "title": ["Back to the Future", "Retour vers le futur"],
     "emojis": "🎒👨🏻‍🔬⚛️🚗💑⏰⚡",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "the-last-dance",
+    "id": 20,
     "title": ["The Last Dance"],
     "emojis": "🏀2️⃣3️⃣",
     "author": "David",
     "type": "TvShow"
   },
   {
-    "id": "love-death-and-robots",
+    "id": 21,
     "title": ["Love, Death & Robots", "Love, Death and Robots"],
     "emojis": "❤️☠️🤖",
     "author": "David",
     "type": "TvShow"
   },
   {
-    "id": "death-on-the-nile",
+    "id": 22,
     "title": ["Death on the Nile", "Mort sur le Nil"],
     "emojis": "👰🏻🤵🏻🕵🏻⛵☠️",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "slumdog-millionaire",
+    "id": 23,
     "title": ["Slumdog Millionaire"],
     "emojis": "👳📺💵💵",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "tomb-raider",
+    "id": 24,
     "title": ["Tomb Raider"],
     "emojis": "👩🏻🧭🔫",
     "author": "Anne-Lise",
     "type": "Game"
   },
   {
-    "id": "four-weddings-and-a-funeral",
+    "id": 25,
     "title": ["Four Weddings and a Funeral", "Quatre mariages et un enterrement"],
     "emojis": "💍💍💍💍🪦",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "house-m-d",
+    "id": 26,
     "title": ["House M.D.", "Dr House"],
     "emojis": "🏥👨‍🦯💊",
     "author": "David",
     "type": "TvShow"
   },
   {
-    "id": "stargate",
+    "id": 27,
     "title": ["Stargate", "Stargate : La Porte des étoiles"],
     "emojis": "⭐🚪",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "rien-a-declarer",
+    "id": 28,
     "title": ["Rien à déclarer"],
     "emojis": "👮‍♀️🇫🇷🤬🇧🇪👮‍♂️",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "american-beauty",
+    "id": 29,
     "title": ["American Beauty"],
     "emojis": "🇺🇸🛁🌹",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "the-wire",
+    "id": 30,
     "title": ["The Wire", "Sur écoute"],
     "emojis": "👮📞",
     "author": "David",
     "type": "TvShow"
   },
   {
-    "id": "titanic",
+    "id": 31,
     "title": ["Titanic"],
     "emojis": "❤️🧊☠️",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "gake-no-ue-no-ponyo",
+    "id": 32,
     "title": ["Gake no ue no Ponyo", "Ponyo", "Ponyo sur la falaise"],
     "emojis": "🐟🏔️",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "planet-of-the-apes",
+    "id": 33,
     "title": ["Planet of the Apes", "La Planète des singes"],
     "emojis": "🌍🙈🚀🗽",
     "author": "Anne-Lise & David",
     "type": "Movie"
   },
   {
-    "id": "jaws",
+    "id": 34,
     "title": ["Jaws", "Les Dents de la mer"],
     "emojis": "🦈🦷",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "narcos",
+    "id": 35,
     "title": ["Narcos"],
     "emojis": "🇨🇴🦛👮",
     "author": "David",
     "type": "TvShow"
   },
   {
-    "id": "james-bond",
+    "id": 36,
     "title": ["James Bond"],
     "emojis": "🤵🏼‍♂️🍸🔫🎰",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "the-hunger-games",
+    "id": 37,
     "title": ["The Hunger Games", "Hunger Games"],
     "emojis": "🍖🎮",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "speed",
+    "id": 38,
     "title": ["Speed"],
     "emojis": "💣🚌💨",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "independence-day",
+    "id": 39,
     "title": ["Independence Day"],
     "emojis": "🏬🛸🏬",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "sonic-the-hedgehog",
+    "id": 40,
     "title": ["Sonic the Hedgehog", "Sonic"],
     "emojis": "🦔🔵",
     "author": "David",
     "type": "Game"
   },
   {
-    "id": "close-encounters-of-the-third-kind",
+    "id": 41,
     "title": ["Close Encounters of the Third Kind", "Rencontres du troisième type"],
     "emojis": "🛸🎶🟧🟫",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "house-of-cards",
+    "id": 42,
     "title": ["House of Cards"],
     "emojis": "🏠♠️♦️♣️♥️",
     "author": "David",
     "type": "TvShow"
   },
   {
-    "id": "from-russia-with-love",
+    "id": 43,
     "title": ["From Russia with Love", "Bons baisers de Russie"],
     "emojis": "💋🇷🇺",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "a-clockwork-orange",
+    "id": 44,
     "title": ["A Clockwork Orange", "Orange mécanique"],
     "emojis": "🍊🕘🛠",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "mary-poppins",
+    "id": 45,
     "title": ["Mary Poppins"],
     "emojis": "👧👦🌂🧳",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "friday-night-lights",
+    "id": 46,
     "title": ["Friday Night Lights"],
     "emojis": "🏈🎓🤠",
     "author": "David",
     "type": "TvShow"
   },
   {
-    "id": "space-jam",
+    "id": 47,
     "title": ["Space Jam"],
     "emojis": "🪐🏀",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "teenage-mutant-ninja-turtles",
+    "id": 48,
     "title": ["Teenage Mutant Ninja Turtles", "Les Tortues Ninja"],
     "emojis": "🐁🐢🐢🐢🐢🍕",
     "author": "Anne-Lise",
     "type": "TvShow"
   },
   {
-    "id": "the-artist",
+    "id": 49,
     "title": ["The Artist"],
     "emojis": "⚪️⚫️🕺💃📽",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "free-willy",
+    "id": 50,
     "title": ["Free Willy", "Sauvez Willy"],
     "emojis": "🔓🐋",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "american-horror-story",
+    "id": 51,
     "title": ["American Horror Story"],
     "emojis": "🇺🇸😱📚",
     "author": "David",
     "type": "TvShow"
   },
   {
-    "id": "catch-me-if-you-can",
-    "title": ["Catch Me If You Can", "Arrête-moi si tu peux", "Attrape-moi si tu peux"],
+    "id": 52,
+    "title": ["Catch Me If You Can", "Arrête-moi si tu peux"],
     "emojis": "👮🏼‍♂️✈️🏃🏻",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "beauty-and-the-beast",
+    "id": 53,
     "title": ["Beauty and the Beast", "La Belle et la Bête"],
     "emojis": "📚🌹🕰🕯",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "a-star-is-born",
+    "id": 54,
     "title": ["A Star Is Born", "Une étoile est née"],
     "emojis": "⭐👩‍🍼",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "the-blair-witch-project",
+    "id": 55,
     "title": ["The Blair Witch Project", "Blair Witch", "Le Projet Blair Witch"],
     "emojis": "🎥🏃🏻‍♂️🌳",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "casino-royale",
+    "id": 56,
     "title": ["Casino Royale"],
     "emojis": "🎰👑",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "in-her-shoes",
+    "id": 57,
     "title": ["In Her Shoes"],
     "emojis": "👢👡👞👟🥾👠🥿",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "dexter",
+    "id": 58,
     "title": ["Dexter"],
     "emojis": "🩸👮🏖️",
     "author": "David",
     "type": "TvShow"
   },
   {
-    "id": "ghostbusters",
+    "id": 59,
     "title": ["Ghostbusters", "S.O.S fantômes"],
     "emojis": "👻🔫",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "home-alone",
+    "id": 60,
     "title": ["Home Alone", "Maman, j'ai raté l'avion !"],
     "emojis": "✈️🎄🧒🚓",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "battlestar-galactica",
+    "id": 61,
     "title": ["Battlestar Galactica"],
     "emojis": "🤖🛸👱🏻‍♀️",
     "author": "David",
     "type": "TvShow"
   },
   {
-    "id": "stuart-little",
+    "id": 62,
     "title": ["Stuart Little"],
     "emojis": "🐭🚗",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "psycho",
+    "id": 63,
     "title": ["Psycho", "Psychose"],
     "emojis": "🚿🔪",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "one-piece",
+    "id": 64,
     "title": ["One Piece"],
     "emojis": "👒🏴‍☠️🪙",
     "author": "David",
     "type": "TvShow"
   },
   {
-    "id": "the-ring",
+    "id": 65,
     "title": ["The Ring", "Le Cercle"],
     "emojis": "📺🕳️",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "the-x-files",
+    "id": 66,
     "title": ["The X Files", "X-Files", "X Files: aux frontières du réel", "X Files"],
     "emojis": "👽🚬",
     "author": "David",
     "type": "TvShow"
   },
   {
-    "id": "kurenai-no-buta",
+    "id": 67,
     "title": ["Kurenai no buta", "Porco Rosso"],
     "emojis": "🐷🛩️",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "the-sixth-sense",
+    "id": 68,
     "title": ["The Sixth Sense", "Sixième sens"],
     "emojis": "👀👃👂👅👋",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "alice-in-wonderland",
+    "id": 69,
     "title": ["Alice in Wonderland", "Alice au pays des merveilles"],
     "emojis": "👧🐇🕦🎩",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "game-of-thrones",
+    "id": 70,
     "title": ["Game of Thrones", "Le Trône de fer"],
     "emojis": "🪑🐉🧊🔥",
     "author": "David",
     "type": "TvShow"
   },
   {
-    "id": "the-matrix",
+    "id": 71,
     "title": ["The Matrix", "Matrix"],
     "emojis": "🖥️🐰📞🕶️",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "the-lion-king",
+    "id": 72,
     "title": ["The Lion King", "Le Roi Lion"],
     "emojis": "👑🦁",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "hotaru-no-haka",
+    "id": 73,
     "title": ["Hotaru no haka", "Grave of the Fireflies", "Le Tombeau des lucioles"],
     "emojis": "⚛️🇯🇵🍬🥹",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "up",
+    "id": 74,
     "title": ["Up", "Là-haut"],
     "emojis": "👴🏻🏠🎈",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "who-s-the-boss",
+    "id": 75,
     "title": ["Who's the Boss?", "Madame est servie"],
     "emojis": "🚐🇮🇹🪠",
     "author": "Anne-Lise",
     "type": "TvShow"
   },
   {
-    "id": "rocky",
+    "id": 76,
     "title": ["Rocky"],
     "emojis": "🔔🥊",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "the-big-lebowski",
+    "id": 77,
     "title": ["The Big Lebowski"],
     "emojis": "🧥🎳",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "dragon-ball",
+    "id": 78,
     "title": ["Dragon Ball"],
     "emojis": "🐉🔮",
     "author": "Anne-Lise",
     "type": "TvShow"
   },
   {
-    "id": "spotlight",
+    "id": 79,
     "title": ["Spotlight"],
     "emojis": "📰⛪🧒",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "ratatouille",
+    "id": 80,
     "title": ["Ratatouille"],
     "emojis": "🐀🔪🥕🍅",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "into-the-wild",
+    "id": 81,
     "title": ["Into the Wild"],
     "emojis": "🚶🌲🚌🥶",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "the-nanny",
+    "id": 82,
     "title": ["The Nanny", "Une nounou d'enfer"],
     "emojis": "👗👧👧👦",
     "author": "Anne-Lise",
     "type": "TvShow"
   },
   {
-    "id": "the-green-mile",
+    "id": 83,
     "title": ["The Green Mile", "La Ligne verte"],
     "emojis": "🐀🟢",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "harry-potter",
+    "id": 84,
     "title": ["Harry Potter"],
     "emojis": "🪄🦉🏰",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "the-picture-of-dorian-gray",
+    "id": 85,
     "title": ["The Picture of Dorian Gray", "Le Portrait de Dorian Gray"],
     "emojis": "🖼️👨🏻❌👴🏻",
     "author": "Anne-Lise & David",
     "type": "Movie"
   },
   {
-    "id": "death-note",
+    "id": 86,
     "title": ["Death Note"],
     "emojis": "💀📓",
     "author": "Anne-Lise",
     "type": "TvShow"
   },
   {
-    "id": "police-academy",
+    "id": 87,
     "title": ["Police Academy"],
     "emojis": "👮‍♂️🎓",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "wednesday",
+    "id": 88,
     "title": ["Wednesday", "Mercredi"],
     "emojis": "✋🖤👧🏻",
     "author": "Anne-Lise",
     "type": "TvShow"
   },
   {
-    "id": "demolition-man",
+    "id": 89,
     "title": ["Demolition Man"],
     "emojis": "🐚🐚🐚",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "breaking-bad",
+    "id": 90,
     "title": ["Breaking Bad"],
     "emojis": "👨🏻🦀🧪💊",
     "author": "Anne-Lise",
     "type": "TvShow"
   },
   {
-    "id": "ghost",
+    "id": 91,
     "title": ["Ghost"],
     "emojis": "👻🏺",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "westworld",
+    "id": 92,
     "title": ["Westworld"],
     "emojis": "🦾💀🦅",
     "author": "Anne-Lise",
     "type": "TvShow"
   },
   {
-    "id": "full-metal-jacket",
+    "id": 93,
     "title": ["Full Metal Jacket"],
     "emojis": "🪖🐋",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "scream",
+    "id": 94,
     "title": ["Scream"],
     "emojis": "📞🔪",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "gladiator",
+    "id": 95,
     "title": ["Gladiator"],
     "emojis": "🗡️🏟️🌾",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "fifty-shades-of-grey",
+    "id": 96,
     "title": ["Fifty Shades of Grey", "Cinquante nuances de Grey"],
     "emojis": "👄👔✏️🪢",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "dances-with-wolves",
+    "id": 97,
     "title": ["Dances with Wolves", "Danse avec les loups"],
     "emojis": "💃🐺",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "mamma-mia",
+    "id": 98,
     "title": ["Mamma Mia!", "Mamma Mia"],
     "emojis": "🏝💍🎶",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "super-mario",
+    "id": 99,
     "title": ["Super Mario", "Mario Bros", "Mario"],
     "emojis": "🚰🍄🐢⭐",
     "author": "David",
     "type": "Game"
   },
   {
-    "id": "hook",
+    "id": 100,
     "title": ["Hook", "Hook ou la revanche du Capitaine Crochet"],
     "emojis": "🪝",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "squid-game",
+    "id": 101,
     "title": ["Squid Game"],
     "emojis": "🔺⭕🟥",
     "author": "Anne-Lise",
     "type": "TvShow"
   },
   {
-    "id": "the-silence-of-the-lambs",
+    "id": 102,
     "title": ["The Silence of the Lambs", "Le Silence des agneaux", "Silence of the Lambs", "Silence des agneaux"],
     "emojis": "🤐🐑",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "cool-runnings",
+    "id": 103,
     "title": ["Cool Runnings", "Rasta Rocket"],
     "emojis": "🛷🇯🇲",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "memoirs-of-a-geisha",
+    "id": 104,
     "title": ["Memoirs of a Geisha", "Mémoires d'une geisha"],
     "emojis": "📖👘",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "point-break",
+    "id": 105,
     "title": ["Point Break"],
     "emojis": "🏄‍♂️🏦",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "babylon",
+    "id": 106,
     "title": ["Babylon"],
     "emojis": "💃🐘📽",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "8-femmes",
+    "id": 107,
     "title": ["8 Femmes"],
     "emojis": "👩🏽👩👩‍🦰👩🏻👩🏼👩‍🦳👱‍♀️👩🏼‍🦱",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "the-avengers",
+    "id": 108,
     "title": ["The Avengers", "Chapeau melon et bottes de cuir"],
     "emojis": "🌂👢",
     "author": "Anne-Lise",
     "type": "TvShow"
   },
   {
-    "id": "the-king-s-speech",
+    "id": 109,
     "title": ["The King's Speech", "Le Discours d'un roi"],
     "emojis": "👑🎙️💂🏻‍♀️",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "indiana-jones",
+    "id": 110,
     "title": ["Indiana Jones"],
     "emojis": "⌛️🐍🤠",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "ted",
+    "id": 111,
     "title": ["Ted"],
     "emojis": "🧸🍺",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "terminator",
+    "id": 112,
     "title": ["Terminator"],
     "emojis": "🧒🏻⌛⏪🤖",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "toy-story",
+    "id": 113,
     "title": ["Toy Story"],
     "emojis": "🤠🧑‍🚀🥔🦖",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "sister-act",
+    "id": 114,
     "title": ["Sister Act"],
     "emojis": "⛪👩🏾🎶",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "druk",
+    "id": 115,
     "title": ["Druk", "Drunk"],
     "emojis": "🍺🍷🍹🍸",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "pinocchio",
+    "id": 116,
     "title": ["Pinocchio"],
     "emojis": "🪵🦗",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "the-blues-brothers",
+    "id": 117,
     "title": ["The Blues Brothers", "Blues Brothers"],
     "emojis": "🕴🏻🕴🏻🎶",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "the-addams-family",
+    "id": 118,
     "title": ["The Addams Family", "La Famille Addams"],
     "emojis": "🫳🏻",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "groundhog-day",
+    "id": 119,
     "title": ["Groundhog Day", "Un jour sans fin"],
     "emojis": "🗓️🔁",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "basic-instinct",
+    "id": 120,
     "title": ["Basic Instinct"],
     "emojis": "🪑🧊",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "the-little-mermaid",
+    "id": 121,
     "title": ["The Little Mermaid", "La Petite Sirène"],
     "emojis": "🐠🧜‍♀️🦀",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "robin-hood",
+    "id": 122,
     "title": ["Robin Hood", "Robin des Bois"],
     "emojis": "🌳🏹💰",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "fiddler-on-the-roof",
+    "id": 123,
     "title": ["Fiddler on the Roof", "Un violon sur le toit"],
     "emojis": "🎻🛖",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "night-at-the-museum",
+    "id": 124,
     "title": ["Night at the Museum", "La Nuit au musée"],
     "emojis": "🗿🖼️🐎🔦",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "the-mask",
+    "id": 125,
     "title": ["The Mask"],
     "emojis": "🎭🐕🟢",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "the-fifth-element",
+    "id": 126,
     "title": ["The Fifth Element", "Le Cinquième Élément"],
     "emojis": "🔥💧🌋💨❓",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "the-invisible-man",
+    "id": 127,
     "title": ["The Invisible Man", "L'Homme invisible"],
     "emojis": "🕶️",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "men-in-black",
+    "id": 128,
     "title": ["Men in Black"],
     "emojis": "🤵🏾‍♂️🤵🏻‍♂️🛸👽",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "charmed",
+    "id": 129,
     "title": ["Charmed"],
     "emojis": "👩🏻👩🏻👩🏻📖",
     "author": "Anne-Lise",
     "type": "TvShow"
   },
   {
-    "id": "american-pie",
+    "id": 130,
     "title": ["American Pie"],
     "emojis": "🇺🇲🥧",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "armageddon",
+    "id": 131,
     "title": ["Armageddon"],
     "emojis": "☄️🌍🧑🏻‍🚀💣",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "la-la-land",
+    "id": 132,
     "title": ["La La Land"],
     "emojis": "👩🏻‍🦰👨🏼🎼❤️🎹😭",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "sherlock-holmes",
+    "id": 133,
     "title": ["Sherlock Holmes"],
     "emojis": "🔎🎩",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "mulan",
+    "id": 134,
     "title": ["Mulan"],
     "emojis": "💇🏻‍♀️⛩️🐉",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "the-walking-dead",
+    "id": 135,
     "title": ["The Walking Dead"],
     "emojis": "🏥👮🏻🧟‍♂️",
     "author": "David",
     "type": "TvShow"
   },
   {
-    "id": "baywatch",
+    "id": 136,
     "title": ["Baywatch", "Alerte à Malibu"],
     "emojis": "🛟🌴🌊👙",
     "author": "David",
     "type": "TvShow"
   },
   {
-    "id": "lost",
+    "id": 137,
     "title": ["Lost", "Lost - Les disparus"],
     "emojis": "✈️🏝️🐻‍❄️",
     "author": "David",
     "type": "TvShow"
   },
   {
-    "id": "the-shield",
+    "id": 138,
     "title": ["The Shield"],
     "emojis": "🛡️",
     "author": "David",
     "type": "TvShow"
   },
   {
-    "id": "black-mirror",
+    "id": 139,
     "title": ["Black Mirror"],
     "emojis": "⚫🪞",
     "author": "David",
     "type": "TvShow"
   },
   {
-    "id": "the-good-place",
+    "id": 140,
     "title": ["The Good Place"],
     "emojis": "👼🔥😈🌍👩‍⚖️",
     "author": "David",
     "type": "TvShow"
   },
   {
-    "id": "transformers",
+    "id": 141,
     "title": ["Transformers"],
     "emojis": "🤖🔄🚗",
     "author": "Anne-Lise & David",
     "type": "Movie"
   },
   {
-    "id": "how-the-grinch-stole-christmas",
+    "id": 142,
     "title": ["How the Grinch Stole Christmas", "Le Grinch"],
     "emojis": "🎅🏻🟢",
     "author": "Anne-Lise & David",
     "type": "Movie"
   },
   {
-    "id": "crocodile-dundee",
+    "id": 143,
     "title": ["Crocodile Dundee"],
     "emojis": "🤠🇦🇺🔪🐊",
     "author": "Anne-Lise & David",
     "type": "Movie"
   },
   {
-    "id": "thelma-and-louise",
+    "id": 144,
     "title": ["Thelma & Louise", "Thelma et Louise"],
     "emojis": "👩🏼‍🦱👱🏻‍♀️🚘🛣️",
     "author": "Anne-Lise & David",
     "type": "Movie"
   },
   {
-    "id": "billy-elliot",
+    "id": 145,
     "title": ["Billy Elliot"],
     "emojis": "🧒🏼🩰🥊",
     "author": "Anne-Lise & David",
     "type": "Movie"
   },
   {
-    "id": "the-name-of-the-rose",
+    "id": 146,
     "title": ["The Name of the Rose", "Der Name der Rose", "Le Nom de la rose"],
     "emojis": "👴🏻🔎⛪🌹",
     "author": "Anne-Lise & David",
     "type": "Movie"
   },
   {
-    "id": "desperate-housewives",
+    "id": 147,
     "title": ["Desperate Housewives"],
     "emojis": "🍎🏡♀️",
     "author": "David",
     "type": "TvShow"
   },
   {
-    "id": "arrow",
+    "id": 148,
     "title": ["Arrow"],
     "emojis": "🏹🟢",
     "author": "David",
     "type": "TvShow"
   },
   {
-    "id": "the-ten-commandments",
+    "id": 149,
     "title": ["The Ten Commandments", "Les Dix Commandements"],
     "emojis": "🧔🏼‍♂️🙌🏻🌊🌊",
     "author": "Anne-Lise & David",
     "type": "Movie"
   },
   {
-    "id": "the-nightmare-before-christmas",
+    "id": 150,
     "title": ["The Nightmare Before Christmas", "L'étrange Noël de monsieur Jack"],
     "emojis": "🎅🏻💀🎃",
     "author": "Anne-Lise & David",
     "type": "Movie"
   },
   {
-    "id": "the-queen-s-gambit",
+    "id": 151,
     "title": ["The Queen's Gambit", "Le Jeu de la dame"],
     "emojis": "♟️👩🏻‍🦰",
     "author": "David",
     "type": "TvShow"
   },
   {
-    "id": "her",
+    "id": 152,
     "title": ["Her"],
     "emojis": "👨🏻❤️🖥️",
     "author": "Anne-Lise & David",
     "type": "Movie"
   },
   {
-    "id": "orange-is-the-new-black",
+    "id": 153,
     "title": ["Orange Is the New Black"],
     "emojis": "⚫▶️🟠",
     "author": "David",
     "type": "TvShow"
   },
   {
-    "id": "the-boat-that-rocked",
+    "id": 154,
     "title": ["The Boat That Rocked", "Good Morning England"],
     "emojis": "🚢📻🇬🇧",
     "author": "Anne-Lise & David",
     "type": "Movie"
   },
   {
-    "id": "twin-peaks",
+    "id": 155,
     "title": ["Twin Peaks"],
     "emojis": "⛰️⛰️",
     "author": "David",
     "type": "TvShow"
   },
   {
-    "id": "reservoir-dogs",
+    "id": 156,
     "title": ["Reservoir Dogs"],
     "emojis": "🟡🟣🟠⚪🟤🔵",
     "author": "Anne-Lise & David",
     "type": "Movie"
   },
   {
-    "id": "the-bear",
+    "id": 157,
     "title": ["The Bear"],
     "emojis": "🧸🍽️👨🏻‍🍳",
     "author": "David",
     "type": "TvShow"
   },
   {
-    "id": "murder-on-the-orient-express",
+    "id": 158,
     "title": ["Murder on the Orient Express", "Le Crime de l'Orient-Express"],
     "emojis": "🥸🫖🚂",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "the-legend-of-zelda-link-s-awakening",
+    "id": 159,
     "title": ["The Legend of Zelda: Link's Awakening", "Link's Awakening"],
     "emojis": "🏝️🥚🐟⚔️",
     "author": "David",
     "type": "Game"
   },
   {
-    "id": "early-edition",
+    "id": 160,
     "title": ["Early Edition", "Demain à la une"],
     "emojis": "🐈📰",
     "author": "David",
     "type": "TvShow"
   },
   {
-    "id": "the-pretender",
+    "id": 161,
     "title": ["The Pretender", "Le Caméléon"],
     "emojis": "👨🏻‍✈️➡️👨🏻‍⚕️➡️👨🏻‍🚒",
     "author": "David",
     "type": "TvShow"
   },
   {
-    "id": "dark-angel",
+    "id": 162,
     "title": ["Dark Angel"],
     "emojis": "⚫👼🏻",
     "author": "David",
     "type": "TvShow"
   },
   {
-    "id": "bones",
+    "id": 163,
     "title": ["Bones"],
     "emojis": "🦴",
     "author": "David",
     "type": "TvShow"
   },
   {
-    "id": "jericho",
+    "id": 164,
     "title": ["Jericho"],
     "emojis": "🇺🇸⚛️💥",
     "author": "David",
     "type": "TvShow"
   },
   {
-    "id": "castle",
+    "id": 165,
     "title": ["Castle"],
     "emojis": "✒️👮🏻",
     "author": "David",
     "type": "TvShow"
   },
   {
-    "id": "the-sentinel",
+    "id": 166,
     "title": ["The Sentinel"],
     "emojis": "🇵🇪👁️👂👅🖐️👃",
     "author": "David",
     "type": "TvShow"
   },
   {
-    "id": "cujo",
+    "id": 167,
     "title": ["Cujo"],
     "emojis": "🦇🐕🩸",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "the-exorcist",
+    "id": 168,
     "title": ["The Exorcist", "L'Exorciste"],
     "emojis": "🤮🛌✝️",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "saw",
+    "id": 169,
     "title": ["Saw"],
     "emojis": "🤡🧩",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "i-know-what-you-did-last-summer",
+    "id": 170,
     "title": ["I Know What You Did Last Summer", "Souviens-toi... l'été dernier", "Souviens-toi l'été dernier"],
     "emojis": "🪝🩸☀️",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "le-voyage-dans-la-lune",
+    "id": 171,
     "title": ["Le Voyage dans la Lune"],
     "emojis": "🚀🌚",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "dracula",
+    "id": 172,
     "title": ["Dracula"],
     "emojis": "🧛🏻‍♂️",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "snow-white-and-the-seven-dwarfs",
+    "id": 173,
     "title": ["Snow White and the Seven Dwarfs", "Blanche-Neige et les sept nains"],
     "emojis": "❄️⛏️🍎",
     "author": "Anne-Lise & David",
     "type": "Movie"
   },
   {
-    "id": "the-wizard-of-oz",
+    "id": 174,
     "title": ["The Wizard of Oz", "Le Magicien d'Oz"],
     "emojis": "🦁👠🏠🌈🎶",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "les-poupees-russes",
+    "id": 175,
     "title": ["Les poupées russes"],
     "emojis": "🪆",
     "author": "David",
     "type": "Movie"
   },
   {
-    "id": "fantasia",
+    "id": 176,
     "title": ["Fantasia"],
     "emojis": "🧹🪣🪄",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "dumbo",
+    "id": 177,
     "title": ["Dumbo"],
     "emojis": "🐘🪽🎪",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "singin-in-the-rain",
+    "id": 178,
     "title": ["Singin' in the Rain", "Chantons sous la pluie"],
     "emojis": "🎶☔",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "rear-window",
+    "id": 179,
     "title": ["Rear Window", "Fenêtre sur cour"],
     "emojis": "🪟🔭",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "the-sound-of-music",
+    "id": 180,
     "title": ["The Sound of Music", "La mélodie du bonheur"],
     "emojis": "🏔️🎸🎵",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "the-jungle-book",
+    "id": 181,
     "title": ["The Jungle Book", "Le Livre de la jungle"],
     "emojis": "🐍🐻🦧🐺🐅",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "easy-rider",
+    "id": 182,
     "title": ["Easy Rider"],
     "emojis": "🏍️🏍️🛣️",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "cabaret",
+    "id": 183,
     "title": ["Cabaret"],
     "emojis": "🪙🪑🎩",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "saturday-night-fever",
+    "id": 184,
     "title": ["Saturday Night Fever", "La Fièvre du samedi soir"],
     "emojis": "🕺🏻",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "halloween",
+    "id": 185,
     "title": ["Halloween", "La Nuit des masques"],
     "emojis": "🎃🔪",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "poltergeist",
+    "id": 186,
     "title": ["Poltergeist"],
     "emojis": "📺",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "the-fly",
+    "id": 187,
     "title": ["The Fly", "La Mouche"],
     "emojis": "🪰",
     "author": "Anne-Lise",
     "type": "Movie"
   },
   {
-    "id": "who-framed-roger-rabbit",
+    "id": 188,
     "title": ["Who Framed Roger Rabbit", "Qui veut la peau de Roger Rabbit"],
     "emojis": "🐰💃🏻🚕🕵🏻",
     "author": "Anne-Lise",

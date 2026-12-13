@@ -22,11 +22,14 @@ function write(key: string, value: unknown) {
 
 /** Ids of solved riddles, kept on the device. Unknown ids (removed riddles) are simply ignored by callers. */
 export function useSolved() {
-  const [solved, setSolved] = useState<Set<string>>(() => new Set(read<string[]>(SOLVED_KEY, [])));
+  const [solved, setSolved] = useState<Set<number>>(() => {
+    const stored = read<unknown[]>(SOLVED_KEY, []);
+    return new Set(stored.filter((id): id is number => typeof id === 'number'));
+  });
 
   useEffect(() => write(SOLVED_KEY, [...solved]), [solved]);
 
-  const markSolved = useCallback((id: string) => {
+  const markSolved = useCallback((id: number) => {
     setSolved((prev) => (prev.has(id) ? prev : new Set(prev).add(id)));
   }, []);
 
