@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import type { Messages } from './i18n';
 import { isCorrectGuess } from './matching';
 import { originalTitle, type Riddle } from './riddles';
@@ -30,6 +30,20 @@ export function RiddleView({ riddle, solved, onSolve, nextId, t }: Props) {
       setShaking(true);
     }
   };
+
+  // Once solved, Enter moves on: to the next unsolved riddle, or back to the grid if none is left.
+  useEffect(() => {
+    if (!solved) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Enter' || event.repeat) return;
+      // A focused link or button already reacts to Enter on its own.
+      if (event.target instanceof Element && event.target.closest('a, button')) return;
+      event.preventDefault();
+      location.hash = nextId ? riddleHref(nextId) : gridHref;
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [solved, nextId]);
 
   const otherTitles = riddle.title.slice(1).filter((title, i, all) => all.indexOf(title) === i);
 
