@@ -12,7 +12,7 @@
   --tvshow: #1c7ed6;
   --game: #2f9e44;
   --radius: 16px;
-  --emoji-font: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  --emoji-font: 'Twemoji Country Flags', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
   color-scheme: light dark;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: var(--ink);
@@ -422,4 +422,11 @@ button {
   .card-emojis {
     font-size: 1.4rem;
   }
+}
+
+.credits {
+  margin-top: 32px;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--muted);
 }

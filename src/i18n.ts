@@ -27,6 +27,7 @@ const fr = {
   allSolved: 'Plus aucune énigme à trouver ici. Bravo !',
   switchLang: 'English',
   notFound: "Cette énigme n'existe pas.",
+  flagCredits: 'Drapeaux sous Windows :',
 };
 
 const en: typeof fr = {
@@ -51,6 +52,7 @@ const en: typeof fr = {
   allSolved: 'No riddle left to find here. Well done!',
   switchLang: 'Français',
   notFound: 'This riddle does not exist.',
+  flagCredits: 'Flags on Windows:',
 };
 
 export type Messages = typeof fr;
