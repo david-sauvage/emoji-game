@@ -41,7 +41,6 @@ export function RiddleView({ riddle, solved, onSolve, nextId, t }: Props) {
 
       <div className="riddle-meta">
         <span className={`type type-${riddle.type}`}>{t.types[riddle.type]}</span>
-        <span className="author">{t.by(riddle.author)}</span>
       </div>
 
       <p className={`riddle-emojis${justSolved ? ' pop' : ''}`}>{riddle.emojis}</p>

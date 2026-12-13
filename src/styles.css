@@ -273,11 +273,6 @@ button {
   padding-top: 8px;
 }
 
-.author {
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-
 .riddle-emojis {
   font-family: var(--emoji-font);
   font-size: clamp(2.5rem, 12vw, 4rem);
