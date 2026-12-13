@@ -1,0 +1,97 @@
+import { useState, type FormEvent } from 'react';
+import type { Messages } from './i18n';
+import { isCorrectGuess } from './matching';
+import { originalTitle, type Riddle } from './riddles';
+import { gridHref, riddleHref } from './route';
+
+interface Props {
+  riddle: Riddle;
+  solved: boolean;
+  onSolve: (id: string) => void;
+  nextId: string | null;
+  t: Messages;
+}
+
+export function RiddleView({ riddle, solved, onSolve, nextId, t }: Props) {
+  const [guess, setGuess] = useState('');
+  const [wrongCount, setWrongCount] = useState(0);
+  const [shaking, setShaking] = useState(false);
+  // Celebrate only when solved during this visit, not when reopening a solved riddle.
+  const [justSolved, setJustSolved] = useState(false);
+
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    if (!guess.trim()) return;
+    if (isCorrectGuess(guess, riddle)) {
+      setJustSolved(true);
+      onSolve(riddle.id);
+    } else {
+      setWrongCount((n) => n + 1);
+      setShaking(true);
+    }
+  };
+
+  const otherTitles = riddle.title.slice(1).filter((title, i, all) => all.indexOf(title) === i);
+
+  return (
+    <main className="riddle">
+      <a className="back" href={gridHref}>
+        ← {t.back}
+      </a>
+
+      <div className="riddle-meta">
+        <span className={`type type-${riddle.type}`}>{t.types[riddle.type]}</span>
+        <span className="author">{t.by(riddle.author)}</span>
+      </div>
+
+      <p className={`riddle-emojis${justSolved ? ' pop' : ''}`}>{riddle.emojis}</p>
+
+      {solved ? (
+        <section className={`answer${justSolved ? ' reveal' : ''}`} aria-live="polite">
+          {justSolved && <p className="bravo">🎉 {t.right}</p>}
+          <h1 className="answer-title">{originalTitle(riddle)}</h1>
+          {otherTitles.length > 0 && (
+            <p className="answer-aka">
+              {t.alsoKnownAs} : {otherTitles.join(' · ')}
+            </p>
+          )}
+          <div className="actions">
+            {nextId ? (
+              <a className="button primary" href={riddleHref(nextId)}>
+                {t.next} →
+              </a>
+            ) : (
+              <p className="all-solved">{t.allSolved}</p>
+            )}
+            <a className="button" href={gridHref}>
+              {t.back}
+            </a>
+          </div>
+        </section>
+      ) : (
+        <form className="guess" onSubmit={submit}>
+          <input
+            className={shaking ? 'shake' : undefined}
+            onAnimationEnd={() => setShaking(false)}
+            value={guess}
+            onChange={(e) => setGuess(e.target.value)}
+            placeholder={t.placeholder}
+            aria-label={t.placeholder}
+            autoFocus
+            autoComplete="off"
+            autoCorrect="off"
+            autoCapitalize="off"
+            spellCheck={false}
+            enterKeyHint="go"
+          />
+          <button className="button primary" type="submit">
+            {t.submit}
+          </button>
+          <p className="feedback" aria-live="polite">
+            {wrongCount > 0 ? t.wrong : ' '}
+          </p>
+        </form>
+      )}
+    </main>
+  );
+}

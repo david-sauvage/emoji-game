@@ -1,0 +1,84 @@
+import { useEffect, useState } from 'react';
+import type { RiddleType } from './riddles';
+
+export type Lang = 'fr' | 'en';
+
+const LANG_KEY = 'emoji-game.lang';
+
+const fr = {
+  appTitle: 'Emoji Game',
+  tagline: 'Devine le film, la série ou le jeu vidéo caché derrière les emojis.',
+  solvedCount: (n: number, total: number) => `${n} / ${total} résolues`,
+  types: { Movie: 'Film', TvShow: 'Série TV', Game: 'Jeu vidéo' } as Record<RiddleType, string>,
+  typesPlural: { Movie: 'Films', TvShow: 'Séries', Game: 'Jeux' } as Record<RiddleType, string>,
+  allTypes: 'Tout',
+  statusAll: 'Toutes',
+  statusUnsolved: 'À trouver',
+  statusSolved: 'Résolues',
+  emptyFilter: 'Aucune énigme ne correspond à ces filtres.',
+  back: 'Grille',
+  by: (author: string) => `par ${author}`,
+  placeholder: 'Ta proposition…',
+  submit: 'Valider',
+  wrong: "Ce n'est pas ça, essaie encore !",
+  right: 'Bravo !',
+  alsoKnownAs: 'Aussi connu sous',
+  next: 'Suivante',
+  allSolved: 'Plus aucune énigme à trouver ici. Bravo !',
+  switchLang: 'English',
+  notFound: "Cette énigme n'existe pas.",
+};
+
+const en: typeof fr = {
+  appTitle: 'Emoji Game',
+  tagline: 'Guess the movie, TV show or video game hidden behind the emojis.',
+  solvedCount: (n, total) => `${n} / ${total} solved`,
+  types: { Movie: 'Movie', TvShow: 'TV show', Game: 'Video game' },
+  typesPlural: { Movie: 'Movies', TvShow: 'TV shows', Game: 'Games' },
+  allTypes: 'All',
+  statusAll: 'All',
+  statusUnsolved: 'To find',
+  statusSolved: 'Solved',
+  emptyFilter: 'No riddle matches these filters.',
+  back: 'Grid',
+  by: (author) => `by ${author}`,
+  placeholder: 'Your guess…',
+  submit: 'Check',
+  wrong: 'Not quite, try again!',
+  right: 'Well done!',
+  alsoKnownAs: 'Also known as',
+  next: 'Next',
+  allSolved: 'No riddle left to find here. Well done!',
+  switchLang: 'Français',
+  notFound: 'This riddle does not exist.',
+};
+
+export type Messages = typeof fr;
+
+const messages: Record<Lang, Messages> = { fr, en };
+
+function initialLang(): Lang {
+  try {
+    const saved = localStorage.getItem(LANG_KEY);
+    if (saved === 'fr' || saved === 'en') return saved;
+  } catch {
+    // ignore
+  }
+  return navigator.language.toLowerCase().startsWith('fr') ? 'fr' : 'en';
+}
+
+export function useLang() {
+  const [lang, setLang] = useState<Lang>(initialLang);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    try {
+      localStorage.setItem(LANG_KEY, lang);
+    } catch {
+      // ignore
+    }
+  }, [lang]);
+
+  const toggleLang = () => setLang((l) => (l === 'fr' ? 'en' : 'fr'));
+  return { lang, t: messages[lang], toggleLang };
+}
