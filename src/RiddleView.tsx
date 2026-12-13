@@ -90,6 +90,12 @@ export function RiddleView({ riddle, solved, onSolve, nextId, t }: Props) {
           <p className="feedback" aria-live="polite">
             {wrongCount > 0 ? t.wrong : ' '}
           </p>
+          {/* Leaves the riddle unsolved: it stays in the grid to come back to later. */}
+          {nextId && (
+            <a className="skip" href={riddleHref(nextId)}>
+              {t.skip} →
+            </a>
+          )}
         </form>
       )}
     </main>
