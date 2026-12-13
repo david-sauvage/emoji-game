@@ -19,6 +19,12 @@ describe('riddles data', () => {
     }
   });
 
+  it('links every riddle to its own Wikidata item', () => {
+    for (const r of riddles) expect(r.wikidata, String(r.id)).toMatch(/^Q[1-9]\d*$/);
+    const items = riddles.map((r) => r.wikidata);
+    expect(new Set(items).size).toBe(items.length);
+  });
+
   it('has no two riddles with the same original title', () => {
     const titles = riddles.map((r) => r.title[0].toLowerCase());
     expect(new Set(titles).size).toBe(titles.length);

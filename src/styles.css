@@ -355,6 +355,35 @@ button {
   color: var(--good);
 }
 
+.answer-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.wiki {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Linux Libertine", "Georgia", "Times New Roman", serif;
+  font-size: 1.05rem;
+  text-decoration: none;
+}
+
+.wiki:hover,
+.wiki:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .answer-title {
   margin: 0;
   font-size: 1.6rem;

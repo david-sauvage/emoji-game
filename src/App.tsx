@@ -8,7 +8,7 @@ import { RiddleView } from './RiddleView';
 import { gridHref, useRoute } from './route';
 
 export default function App() {
-  const { t, toggleLang } = useLang();
+  const { lang, t, toggleLang } = useLang();
   const { solved, markSolved } = useSolved();
   const route = useRoute();
   const [filters, setFilters] = useState<Filters>({ type: 'all', status: 'all' });
@@ -102,6 +102,7 @@ export default function App() {
           solved={solved.has(current.id)}
           onSolve={markSolved}
           nextId={nextId}
+          lang={lang}
           t={t}
         />
       ) : (

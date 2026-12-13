@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import type { Messages } from './i18n';
+import type { Lang, Messages } from './i18n';
 import { isCorrectGuess } from './matching';
-import { originalTitle, type Riddle } from './riddles';
+import { originalTitle, wikipediaUrl, type Riddle } from './riddles';
 import { gridHref, riddleHref } from './route';
 
 interface Props {
@@ -9,10 +9,11 @@ interface Props {
   solved: boolean;
   onSolve: (id: number) => void;
   nextId: number | null;
+  lang: Lang;
   t: Messages;
 }
 
-export function RiddleView({ riddle, solved, onSolve, nextId, t }: Props) {
+export function RiddleView({ riddle, solved, onSolve, nextId, lang, t }: Props) {
   const [guess, setGuess] = useState('');
   const [wrongCount, setWrongCount] = useState(0);
   const [shaking, setShaking] = useState(false);
@@ -62,7 +63,19 @@ export function RiddleView({ riddle, solved, onSolve, nextId, t }: Props) {
       {solved ? (
         <section className={`answer${justSolved ? ' reveal' : ''}`} aria-live="polite">
           {justSolved && <p className="bravo">🎉 {t.right}</p>}
-          <h1 className="answer-title">{originalTitle(riddle)}</h1>
+          <div className="answer-heading">
+            <h1 className="answer-title">{originalTitle(riddle)}</h1>
+            <a
+              className="wiki"
+              href={wikipediaUrl(riddle, lang)}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={t.wikipedia}
+              title={t.wikipedia}
+            >
+              W
+            </a>
+          </div>
           {otherTitles.length > 0 && (
             <p className="answer-aka">
               {t.alsoKnownAs} : {otherTitles.join(' · ')}

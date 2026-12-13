@@ -11,9 +11,15 @@ export interface Riddle {
   emojis: string;
   author: string;
   type: RiddleType;
+  /** Wikidata item of the work (e.g. "Q13417189"), used to link to its Wikipedia article in any language. */
+  wikidata: string;
 }
 
 // JSON imports are typed loosely; riddles.test.ts checks the data matches this shape.
 export const riddles = data as Riddle[];
 
 export const originalTitle = (riddle: Riddle) => riddle.title[0];
+
+/** Wikidata redirects to the work's Wikipedia article in the given language. */
+export const wikipediaUrl = (riddle: Riddle, lang: string) =>
+  `https://www.wikidata.org/wiki/Special:GoToLinkedPage/${lang}wiki/${riddle.wikidata}`;
