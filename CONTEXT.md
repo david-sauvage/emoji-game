@@ -1,53 +1,55 @@
 # Emoji Game
 
-Jeu où l'on devine une œuvre (film, série TV, jeu vidéo) à partir d'une suite d'emojis. Toutes les énigmes sont jouables librement.
+A game where you guess a work (movie, TV show, video game) from a sequence of emojis. Every riddle can be played freely, in any order.
+
+Each term below gives the French word used in the interface and in commits.
 
 ## Language
 
-### Contenu
+### Content
 
-**Énigme** (Riddle):
-Une œuvre à deviner, représentée par une suite d'emojis, avec son type, son auteur et ses réponses acceptées.
+**Riddle** (_énigme_):
+A work to guess, shown as a sequence of emojis, with its type, its author and its accepted answers.
 _Avoid_: question, puzzle, quiz
 
-**Identifiant d'énigme**:
-Numéro fixe d'une énigme, attribué une fois pour toutes et jamais réutilisé ; il ne dépend pas de sa position dans la liste et ne révèle rien de la réponse.
+**Riddle id** (_identifiant d'énigme_):
+The fixed number of a riddle, assigned once and never reused; it does not depend on the riddle's position in the list and reveals nothing of the answer.
 _Avoid_: index, slug
 
-**Réponses acceptées**:
-L'ensemble des titres qui valident une énigme (titre original, traductions, variantes courantes).
-_Avoid_: titres, alias, solutions
+**Accepted answers** (_réponses acceptées_):
+The set of titles that solve a riddle (original title, translations, common variants).
+_Avoid_: titles, aliases, solutions
 
-**Titre original**:
-La première réponse acceptée ; le titre sous lequel l'œuvre est sortie à l'origine.
-_Avoid_: titre principal, titre anglais
+**Original title** (_titre original_):
+The first accepted answer; the title under which the work was first released.
+_Avoid_: main title, English title
 
-**Type**:
-La catégorie de l'œuvre : Film, Série TV ou Jeu vidéo. Toujours visible du joueur.
-_Avoid_: catégorie, genre
+**Type** (_type_):
+The category of the work: Movie, TV show or Video game. Always visible to the player.
+_Avoid_: category, genre
 
-**Auteur**:
-La ou les personnes qui ont composé l'énigme (pas l'auteur de l'œuvre).
-_Avoid_: créateur, réalisateur
+**Author** (_auteur_):
+The person or people who wrote the riddle (not the author of the work).
+_Avoid_: creator, director
 
-### Jeu
+### Game
 
-**Grille**:
-La vue de toutes les énigmes, d'où le joueur choisit celle qu'il veut tenter.
-_Avoid_: liste, catalogue, accueil
+**Grid** (_grille_):
+The view of all riddles, from which the player picks the one to try.
+_Avoid_: list, catalog, home
 
-**Proposition**:
-Un titre saisi librement par le joueur pour tenter de résoudre une énigme ; elle est correcte si elle correspond à une réponse acceptée, fautes de frappe légères tolérées.
-_Avoid_: réponse, essai, guess
+**Guess** (_proposition_):
+A title typed freely by the player to try to solve a riddle; it is correct if it matches an accepted answer, small typos allowed.
+_Avoid_: answer, attempt, try
 
-**Énigme résolue**:
-Une énigme pour laquelle le joueur a fait une proposition correcte.
-_Avoid_: trouvée, terminée
+**Solved riddle** (_énigme résolue_):
+A riddle for which the player made a correct guess.
+_Avoid_: found, finished
 
-**Statut**:
-L'état d'une énigme pour le joueur : non résolue ou résolue. Il n'existe aucun autre état ; la solution d'une énigme non résolue n'est jamais montrée.
-_Avoid_: révélée, abandonnée
+**Status** (_statut_):
+The state of a riddle for the player: unsolved or solved. There is no other state; the answer of an unsolved riddle is never shown.
+_Avoid_: revealed, given up
 
-**Progression**:
-L'ensemble des énigmes résolues par le joueur, conservé sur son appareil, résumé par un compteur global et par type.
-_Avoid_: score, sauvegarde
+**Progress** (_progression_):
+The set of riddles the player has solved, kept on their device, summed up by an overall counter and a counter per type.
+_Avoid_: score, save
