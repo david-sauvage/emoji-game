@@ -37,16 +37,21 @@ export function Grid({ riddles, solved, filters, onFiltersChange, onOpen, t }: P
     <>
       <div className="filters">
         <Segmented
+          label={t.typeFilter}
           options={typeOptions}
           value={filters.type}
           onChange={(type) => onFiltersChange({ ...filters, type })}
         />
         <Segmented
+          label={t.statusFilter}
           options={statusOptions}
           value={filters.status}
           onChange={(status) => onFiltersChange({ ...filters, status })}
         />
       </div>
+      <p className="sr-only" role="status">
+        {t.visibleCount(visible.length)}
+      </p>
 
       {visible.length === 0 ? (
         <p className="empty">{t.emptyFilter}</p>
@@ -60,7 +65,12 @@ export function Grid({ riddles, solved, filters, onFiltersChange, onOpen, t }: P
                   <span className="card-emojis">{r.emojis}</span>
                   <span className="card-footer">
                     <span className={`type type-${r.type}`}>{t.types[r.type]}</span>
-                    {isSolved && <span className="card-check" aria-hidden>✅</span>}
+                    {isSolved && (
+                      <span className="card-check">
+                        <span aria-hidden>✅</span>
+                        <span className="sr-only">{t.solvedMark}</span>
+                      </span>
+                    )}
                   </span>
                   {isSolved && <span className="card-title">{originalTitle(r)}</span>}
                 </a>
@@ -74,19 +84,21 @@ export function Grid({ riddles, solved, filters, onFiltersChange, onOpen, t }: P
 }
 
 function Segmented<T extends string>({
+  label,
   options,
   value,
   onChange,
 }: {
+  label: string;
   options: [T, string][];
   value: T;
   onChange: (value: T) => void;
 }) {
   return (
-    <div className="segmented" role="group">
-      {options.map(([key, label]) => (
+    <div className="segmented" role="group" aria-label={label}>
+      {options.map(([key, text]) => (
         <button key={key} type="button" aria-pressed={value === key} onClick={() => onChange(key)}>
-          {label}
+          {text}
         </button>
       ))}
     </div>

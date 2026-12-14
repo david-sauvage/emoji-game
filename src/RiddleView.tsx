@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { Lang, Messages } from './i18n';
 import { isCorrectGuess } from './matching';
 import { originalTitle, wikipediaUrl, type Riddle } from './riddles';
@@ -19,6 +19,19 @@ export function RiddleView({ riddle, solved, onSolve, nextId, lang, t }: Props) 
   const [shaking, setShaking] = useState(false);
   // Celebrate only when solved during this visit, not when reopening a solved riddle.
   const [justSolved, setJustSolved] = useState(false);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const answerRef = useRef<HTMLHeadingElement>(null);
+
+  // The link that led here is gone: without a guess field to focus, focus the heading so the page is announced.
+  useEffect(() => {
+    if (solved) headingRef.current?.focus();
+    // Only on arrival: solving moves focus to the answer instead.
+  }, []);
+
+  // The guess field disappears once solved: focus the answer, which screen readers then read out.
+  useEffect(() => {
+    if (justSolved) answerRef.current?.focus();
+  }, [justSolved]);
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -51,29 +64,50 @@ export function RiddleView({ riddle, solved, onSolve, nextId, lang, t }: Props) 
   return (
     <main className="riddle">
       <a className="back" href={gridHref}>
-        ← {t.back}
+        <span aria-hidden>← </span>
+        {t.back}
       </a>
 
+      <h1 className="sr-only" ref={headingRef} tabIndex={-1}>
+        {t.riddleHeading(riddle.id)}
+      </h1>
+
       <div className="riddle-meta">
-        <span className={`type type-${riddle.type}`}>{t.types[riddle.type]}</span>
+        <span id="riddle-type" className={`type type-${riddle.type}`}>
+          {t.types[riddle.type]}
+        </span>
       </div>
 
-      <p className={`riddle-emojis${justSolved ? ' pop' : ''}`}>{riddle.emojis}</p>
+      <p id="riddle-emojis" className={`riddle-emojis${justSolved ? ' pop' : ''}`}>
+        {riddle.emojis}
+      </p>
+
+      {/* One status region that stays in the page, so every message is announced, even the same one twice. */}
+      <p className="sr-only" role="status">
+        <span key={justSolved ? 'solved' : wrongCount}>{justSolved ? t.right : wrongCount > 0 ? t.wrong : ''}</span>
+      </p>
 
       {solved ? (
-        <section className={`answer${justSolved ? ' reveal' : ''}`} aria-live="polite">
-          {justSolved && <p className="bravo">🎉 {t.right}</p>}
+        <section className={`answer${justSolved ? ' reveal' : ''}`}>
+          {justSolved && (
+            <p className="bravo">
+              <span aria-hidden>🎉 </span>
+              {t.right}
+            </p>
+          )}
           <div className="answer-heading">
-            <h1 className="answer-title">{originalTitle(riddle)}</h1>
+            <h2 className="answer-title" ref={answerRef} tabIndex={-1}>
+              {originalTitle(riddle)}
+            </h2>
             <a
               className="wiki"
               href={wikipediaUrl(riddle, lang)}
               target="_blank"
               rel="noreferrer"
-              aria-label={t.wikipedia}
+              aria-label={`${t.wikipedia} (${t.newTab})`}
               title={t.wikipedia}
             >
-              W
+              <span aria-hidden>W</span>
             </a>
           </div>
           {otherTitles.length > 0 && (
@@ -84,7 +118,8 @@ export function RiddleView({ riddle, solved, onSolve, nextId, lang, t }: Props) 
           <div className="actions">
             {nextId ? (
               <a className="button primary" href={riddleHref(nextId)}>
-                {t.next} →
+                {t.next}
+                <span aria-hidden>{"\u00a0"}→</span>
               </a>
             ) : (
               <p className="all-solved">{t.allSolved}</p>
@@ -103,6 +138,7 @@ export function RiddleView({ riddle, solved, onSolve, nextId, lang, t }: Props) 
             onChange={(e) => setGuess(e.target.value)}
             placeholder={t.placeholder}
             aria-label={t.placeholder}
+            aria-describedby="riddle-type riddle-emojis"
             autoFocus
             autoComplete="off"
             autoCorrect="off"
@@ -113,13 +149,14 @@ export function RiddleView({ riddle, solved, onSolve, nextId, lang, t }: Props) 
           <button className="button primary" type="submit">
             {t.submit}
           </button>
-          <p className="feedback" aria-live="polite">
+          <p className="feedback">
             {wrongCount > 0 ? t.wrong : ' '}
           </p>
           {/* Leaves the riddle unsolved: it stays in the grid to come back to later. */}
           {nextId && (
             <a className="skip" href={riddleHref(nextId)}>
-              {t.skip} →
+              {t.skip}
+              <span aria-hidden>{"\u00a0"}→</span>
             </a>
           )}
         </form>

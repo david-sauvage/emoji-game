@@ -5,7 +5,7 @@ import { shuffledOrder } from './order';
 import { getSeed, useSolved } from './progress';
 import { RIDDLE_TYPES, riddles } from './riddles';
 import { RiddleView } from './RiddleView';
-import { gridHref, useRoute } from './route';
+import { gridHref, riddleHref, useRoute } from './route';
 
 export default function App() {
   const { lang, t, toggleLang } = useLang();
@@ -17,12 +17,18 @@ export default function App() {
   const solvedCount = riddles.filter((r) => solved.has(r.id)).length;
 
   // Keep the grid's scroll position when coming back from a riddle.
+  // Back on the grid, focus goes to the card of the riddle just left, so keyboard and screen reader users keep their place.
   const gridScroll = useRef(0);
-  const lastRoute = useRef(route.name);
+  const lastRoute = useRef<typeof route>(route);
   useLayoutEffect(() => {
-    if (route.name === 'grid' && lastRoute.current === 'riddle') window.scrollTo(0, gridScroll.current);
+    const previous = lastRoute.current;
+    if (route.name === 'grid' && previous.name === 'riddle') {
+      window.scrollTo(0, gridScroll.current);
+      const card = document.querySelector<HTMLElement>(`.grid a[href="${riddleHref(previous.id)}"]`);
+      (card ?? document.querySelector<HTMLElement>('main h1'))?.focus({ preventScroll: true });
+    }
     if (route.name === 'riddle') window.scrollTo(0, 0);
-    lastRoute.current = route.name;
+    lastRoute.current = route;
   }, [route]);
   const rememberScroll = () => {
     gridScroll.current = window.scrollY;
@@ -52,7 +58,7 @@ export default function App() {
         <a className="brand" href={gridHref}>
           <span aria-hidden>🎬🎮📺</span> {t.appTitle}
         </a>
-        <button className="lang" type="button" onClick={toggleLang}>
+        <button className="lang" type="button" lang={lang === 'fr' ? 'en' : 'fr'} onClick={toggleLang}>
           {t.switchLang}
         </button>
       </header>
@@ -60,7 +66,9 @@ export default function App() {
       {route.name === 'grid' ? (
         <main>
           <section className="progress" aria-label={t.solvedCount(solvedCount, riddles.length)}>
-            <p className="tagline">{t.tagline}</p>
+            <h1 className="tagline" tabIndex={-1}>
+              {t.tagline}
+            </h1>
             <div className="progress-line">
               <strong>{t.solvedCount(solvedCount, riddles.length)}</strong>
               <span className="by-type">
@@ -75,7 +83,7 @@ export default function App() {
                 })}
               </span>
             </div>
-            <div className="bar">
+            <div className="bar" aria-hidden>
               <div className="bar-fill" style={{ width: `${(solvedCount / riddles.length) * 100}%` }} />
             </div>
           </section>

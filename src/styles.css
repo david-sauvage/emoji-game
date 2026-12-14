@@ -4,13 +4,15 @@
   --ink: #1d1736;
   --muted: #6b6488;
   --line: #e4def5;
+  --field: #8e87ab; /* borders of form fields: at least 3:1 against the surface */
   --accent: #6d4aff;
   --accent-ink: #ffffff;
-  --good: #1f9d63;
-  --bad: #d6455d;
-  --movie: #e8590c;
-  --tvshow: #1c7ed6;
-  --game: #2f9e44;
+  /* Text colors below reach at least 4.5:1 on the background and surface (WCAG AA). */
+  --good: #18794e;
+  --bad: #c2253f;
+  --movie: #c2410c;
+  --tvshow: #1864ab;
+  --game: #237032;
   --radius: 16px;
   --emoji-font: 'Twemoji Country Flags', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
   color-scheme: light dark;
@@ -27,7 +29,11 @@
     --ink: #f1edff;
     --muted: #a69fc4;
     --line: #342c58;
+    --field: #6f6796;
     --accent: #8f73ff;
+    --accent-ink: #15112a;
+    --good: #40c080;
+    --bad: #ff6b81;
     --movie: #ff922b;
     --tvshow: #4dabf7;
     --game: #51cf66;
@@ -51,6 +57,28 @@ button {
   font: inherit;
   color: inherit;
   cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Headings focused by script (on page change) are not controls: no ring. */
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .app {
@@ -94,6 +122,8 @@ button {
 .tagline {
   margin: 0 0 12px;
   color: var(--muted);
+  font-size: 1rem;
+  font-weight: normal;
 }
 
 .progress-line {
@@ -296,10 +326,10 @@ button {
   font-size: 16px; /* 16px stops iOS from zooming on focus */
   padding: 14px 16px;
   border-radius: 12px;
-  border: 2px solid var(--line);
+  border: 2px solid var(--field);
   background: var(--surface);
   color: var(--ink);
-  outline: none;
+  outline: none; /* the accent border below marks focus */
 }
 
 .guess input:focus {
