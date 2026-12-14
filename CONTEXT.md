@@ -46,6 +46,10 @@ _Avoid_: answer, attempt, try
 A riddle for which the player made a correct guess.
 _Avoid_: found, finished
 
+**Hint** (_indice_):
+A fact about the work, shown only when the player asks for it, from the vaguest to the most telling: the year it came out, then for a movie its director. Seeing hints does not change the status.
+_Avoid_: clue, help
+
 **Given-up riddle** (_énigme abandonnée_):
 A riddle whose answer the player asked to see, after confirming. Giving up is final: the riddle can no longer be solved.
 _Avoid_: revealed, skipped, failed

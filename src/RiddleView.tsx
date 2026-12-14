@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { Lang, Messages } from './i18n';
 import { isCorrectGuess } from './matching';
 import type { Status } from './progress';
-import { originalTitle, wikipediaUrl, type Riddle } from './riddles';
+import { hintsOf, originalTitle, wikipediaUrl, type Hint, type Riddle } from './riddles';
 import { gridHref, riddleHref } from './route';
 
 interface Props {
@@ -10,15 +10,20 @@ interface Props {
   status: Status;
   onSolve: (id: number) => void;
   onGiveUp: (id: number) => void;
+  hintsSeen: number;
+  onHint: (id: number) => void;
   nextId: number | null;
   lang: Lang;
   t: Messages;
 }
 
-export function RiddleView({ riddle, status, onSolve, onGiveUp, nextId, lang, t }: Props) {
+export function RiddleView({ riddle, status, onSolve, onGiveUp, hintsSeen, onHint, nextId, lang, t }: Props) {
   const [guess, setGuess] = useState('');
   const [wrongCount, setWrongCount] = useState(0);
   const [shaking, setShaking] = useState(false);
+  // Last thing to announce while playing; the count makes the same message announced again.
+  const [lastEvent, setLastEvent] = useState<{ kind: 'wrong' | 'hint'; count: number } | null>(null);
+  const announce = (kind: 'wrong' | 'hint') => setLastEvent((e) => ({ kind, count: (e?.count ?? 0) + 1 }));
   // How the riddle ended during this visit: celebrate or announce only then, not when reopening it.
   const [endedHere, setEndedHere] = useState<Status | null>(null);
   const justSolved = endedHere === 'solved';
@@ -28,6 +33,7 @@ export function RiddleView({ riddle, status, onSolve, onGiveUp, nextId, lang, t 
   const answerRef = useRef<HTMLHeadingElement>(null);
   const giveUpRef = useRef<HTMLButtonElement>(null);
   const revealRef = useRef<HTMLButtonElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const done = status !== 'unsolved';
 
   // The link that led here is gone: without a guess field to focus, focus the heading so the page is announced.
@@ -49,6 +55,18 @@ export function RiddleView({ riddle, status, onSolve, onGiveUp, nextId, lang, t 
     (confirming ? revealRef : giveUpRef).current?.focus();
   }, [confirming]);
 
+  const hints = hintsOf(riddle);
+  const shownHints = hints.slice(0, hintsSeen);
+  const hintText = (hint: Hint) =>
+    hint.kind === 'year' ? t.hintYear(riddle.type, hint.year) : t.hintDirectors(hint.names);
+
+  // Back to the guess field: the hint is read out by the status region, and the player can try again right away.
+  const showHint = () => {
+    onHint(riddle.id);
+    announce('hint');
+    inputRef.current?.focus();
+  };
+
   const giveUp = () => {
     setEndedHere('givenUp');
     onGiveUp(riddle.id);
@@ -62,6 +80,7 @@ export function RiddleView({ riddle, status, onSolve, onGiveUp, nextId, lang, t 
       onSolve(riddle.id);
     } else {
       setWrongCount((n) => n + 1);
+      announce('wrong');
       setShaking(true);
     }
   };
@@ -103,10 +122,26 @@ export function RiddleView({ riddle, status, onSolve, onGiveUp, nextId, lang, t 
         {riddle.emojis}
       </p>
 
+      {!done && shownHints.length > 0 && (
+        <ul className="hints">
+          {shownHints.map((hint) => (
+            <li key={hint.kind}>{hintText(hint)}</li>
+          ))}
+        </ul>
+      )}
+
       {/* One status region that stays in the page, so every message is announced, even the same one twice. */}
       <p className="sr-only" role="status">
-        <span key={endedHere ?? wrongCount}>
-          {justSolved ? t.right : endedHere === 'givenUp' ? t.answerWas : wrongCount > 0 ? t.wrong : ''}
+        <span key={endedHere ?? lastEvent?.count ?? 0}>
+          {justSolved
+            ? t.right
+            : endedHere === 'givenUp'
+              ? t.answerWas
+              : lastEvent?.kind === 'wrong'
+                ? t.wrong
+                : lastEvent?.kind === 'hint' && shownHints.length > 0
+                  ? hintText(shownHints[shownHints.length - 1])
+                  : ''}
         </span>
       </p>
 
@@ -156,6 +191,7 @@ export function RiddleView({ riddle, status, onSolve, onGiveUp, nextId, lang, t 
       ) : (
         <form className="guess" onSubmit={submit}>
           <input
+            ref={inputRef}
             className={shaking ? 'shake' : undefined}
             onAnimationEnd={() => setShaking(false)}
             value={guess}
@@ -177,6 +213,11 @@ export function RiddleView({ riddle, status, onSolve, onGiveUp, nextId, lang, t 
             {wrongCount > 0 ? t.wrong : ' '}
           </p>
           <div className="side-actions">
+            {hintsSeen < hints.length && (
+              <button className="link-button" type="button" onClick={showHint}>
+                {t.hint}
+              </button>
+            )}
             {confirming ? (
               <span
                 className="confirm"

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 
 const SOLVED_KEY = 'emoji-game.solved';
 const GIVEN_UP_KEY = 'emoji-game.givenUp';
+const HINTS_KEY = 'emoji-game.hints';
 const SEED_KEY = 'emoji-game.seed';
 
 function read<T>(key: string, fallback: T): T {
@@ -55,6 +56,26 @@ export function useProgress() {
   const markGivenUp = useCallback((id: number) => !solved.has(id) && addGivenUp(id), [solved, addGivenUp]);
 
   return { solved, givenUp, statusOf, markSolved, markGivenUp };
+}
+
+/** How many hints the player has seen, per riddle id, so they stay shown between visits. */
+export function useHintsSeen() {
+  const [seen, setSeen] = useState<Record<string, number>>(() => {
+    const stored = read<unknown>(HINTS_KEY, {});
+    return stored && typeof stored === 'object' && !Array.isArray(stored) ? (stored as Record<string, number>) : {};
+  });
+
+  useEffect(() => write(HINTS_KEY, seen), [seen]);
+
+  const hintsSeen = useCallback((id: number) => {
+    const n = seen[id];
+    return typeof n === 'number' && n > 0 ? Math.floor(n) : 0;
+  }, [seen]);
+  const showHint = useCallback((id: number) => {
+    setSeen((prev) => ({ ...prev, [id]: (typeof prev[id] === 'number' ? prev[id] : 0) + 1 }));
+  }, []);
+
+  return { hintsSeen, showHint };
 }
 
 /** A per-player random seed, created once, so the grid keeps the same order between visits. */

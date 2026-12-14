@@ -5,7 +5,9 @@
     "emojis": "🌚🚲",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q11621"
+    "wikidata": "Q11621",
+    "year": 1982,
+    "directors": ["Steven Spielberg"]
   },
   {
     "id": 2,
@@ -13,7 +15,9 @@
     "emojis": "🚀🕳🕢🌊",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q13417189"
+    "wikidata": "Q13417189",
+    "year": 2014,
+    "directors": ["Christopher Nolan"]
   },
   {
     "id": 3,
@@ -21,7 +25,9 @@
     "emojis": "🏨🛁🪓👯‍♀️",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q186341"
+    "wikidata": "Q186341",
+    "year": 1980,
+    "directors": ["Stanley Kubrick"]
   },
   {
     "id": 4,
@@ -29,7 +35,8 @@
     "emojis": "🪦👱🏻‍♀️🧛🏻‍♂️",
     "author": "David",
     "type": "TvShow",
-    "wikidata": "Q183513"
+    "wikidata": "Q183513",
+    "year": 1997
   },
   {
     "id": 5,
@@ -37,7 +44,9 @@
     "emojis": "👰🏼‍♀️⚔️🟡⚫",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q165325"
+    "wikidata": "Q165325",
+    "year": 2003,
+    "directors": ["Quentin Tarantino"]
   },
   {
     "id": 6,
@@ -45,7 +54,9 @@
     "emojis": "👰‍♀️👶🐯🎰",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q219315"
+    "wikidata": "Q219315",
+    "year": 2009,
+    "directors": ["Todd Phillips"]
   },
   {
     "id": 7,
@@ -53,7 +64,9 @@
     "emojis": "🕷🦏🧔‍♂️🎲",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q222939"
+    "wikidata": "Q222939",
+    "year": 1995,
+    "directors": ["Joe Johnston"]
   },
   {
     "id": 8,
@@ -61,7 +74,8 @@
     "emojis": "🐴😔📺🐶😁",
     "author": "David",
     "type": "TvShow",
-    "wikidata": "Q17733404"
+    "wikidata": "Q17733404",
+    "year": 2014
   },
   {
     "id": 9,
@@ -69,7 +83,9 @@
     "emojis": "👨🏻👨🏼‍🦱🧼👊🏻🤯",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q190050"
+    "wikidata": "Q190050",
+    "year": 1999,
+    "directors": ["David Fincher"]
   },
   {
     "id": 10,
@@ -77,7 +93,8 @@
     "emojis": "🧑🏻‍💼📑🍵",
     "author": "David",
     "type": "TvShow",
-    "wikidata": "Q23829"
+    "wikidata": "Q23829",
+    "year": 2001
   },
   {
     "id": 11,
@@ -85,7 +102,9 @@
     "emojis": "👩🏻👽😱",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q103569"
+    "wikidata": "Q103569",
+    "year": 1979,
+    "directors": ["Ridley Scott"]
   },
   {
     "id": 12,
@@ -93,7 +112,9 @@
     "emojis": "☀️☀️👸🏻🤖🪐🥋⚔️🔫",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q17738"
+    "wikidata": "Q17738",
+    "year": 1977,
+    "directors": ["George Lucas"]
   },
   {
     "id": 13,
@@ -101,7 +122,8 @@
     "emojis": "⚰️🏳️‍🌈🤵‍♂️",
     "author": "David",
     "type": "TvShow",
-    "wikidata": "Q216919"
+    "wikidata": "Q216919",
+    "year": 2001
   },
   {
     "id": 14,
@@ -109,7 +131,9 @@
     "emojis": "🏡💍🚶🚶⛰️🔥",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q190214"
+    "wikidata": "Q190214",
+    "year": 2001,
+    "directors": ["Peter Jackson"]
   },
   {
     "id": 15,
@@ -117,7 +141,9 @@
     "emojis": "👨👨🏾📗🚗🇺🇸",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q48673898"
+    "wikidata": "Q48673898",
+    "year": 2018,
+    "directors": ["Peter Farrelly"]
   },
   {
     "id": 16,
@@ -125,7 +151,8 @@
     "emojis": "💅🍸🗽",
     "author": "Anne-Lise",
     "type": "TvShow",
-    "wikidata": "Q35791"
+    "wikidata": "Q35791",
+    "year": 1998
   },
   {
     "id": 17,
@@ -133,7 +160,9 @@
     "emojis": "🪑🏃‍♂️🏓🦐",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q134773"
+    "wikidata": "Q134773",
+    "year": 1994,
+    "directors": ["Robert Zemeckis"]
   },
   {
     "id": 18,
@@ -141,7 +170,9 @@
     "emojis": "👨🏻👩‍🦰👨👨🏻👨🏻👨🏿👴🏻👨🏿👨🏻👨🏻👨🏻🎰💸💰",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q205447"
+    "wikidata": "Q205447",
+    "year": 2001,
+    "directors": ["Steven Soderbergh"]
   },
   {
     "id": 19,
@@ -149,7 +180,9 @@
     "emojis": "🎒👨🏻‍🔬⚛️🚗💑⏰⚡",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q91540"
+    "wikidata": "Q91540",
+    "year": 1985,
+    "directors": ["Robert Zemeckis"]
   },
   {
     "id": 20,
@@ -157,7 +190,8 @@
     "emojis": "🏀2️⃣3️⃣",
     "author": "David",
     "type": "TvShow",
-    "wikidata": "Q85807688"
+    "wikidata": "Q85807688",
+    "year": 2020
   },
   {
     "id": 21,
@@ -165,7 +199,8 @@
     "emojis": "❤️☠️🤖",
     "author": "David",
     "type": "TvShow",
-    "wikidata": "Q61740435"
+    "wikidata": "Q61740435",
+    "year": 2019
   },
   {
     "id": 22,
@@ -173,7 +208,9 @@
     "emojis": "👰🏻🤵🏻🕵🏻⛵☠️",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q1059914"
+    "wikidata": "Q1059914",
+    "year": 1978,
+    "directors": ["John Guillermin"]
   },
   {
     "id": 23,
@@ -181,7 +218,9 @@
     "emojis": "👳📺💵💵",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q125076"
+    "wikidata": "Q125076",
+    "year": 2008,
+    "directors": ["Danny Boyle", "Loveleen Tandan"]
   },
   {
     "id": 24,
@@ -189,7 +228,8 @@
     "emojis": "👩🏻🧭🔫",
     "author": "Anne-Lise",
     "type": "Game",
-    "wikidata": "Q317620"
+    "wikidata": "Q317620",
+    "year": 1996
   },
   {
     "id": 25,
@@ -197,7 +237,9 @@
     "emojis": "💍💍💍💍🪦",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q901213"
+    "wikidata": "Q901213",
+    "year": 1994,
+    "directors": ["Mike Newell"]
   },
   {
     "id": 26,
@@ -205,7 +247,8 @@
     "emojis": "🏥👨‍🦯💊",
     "author": "David",
     "type": "TvShow",
-    "wikidata": "Q23558"
+    "wikidata": "Q23558",
+    "year": 2004
   },
   {
     "id": 27,
@@ -213,7 +256,9 @@
     "emojis": "⭐🚪",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q105801"
+    "wikidata": "Q105801",
+    "year": 1994,
+    "directors": ["Roland Emmerich"]
   },
   {
     "id": 28,
@@ -221,7 +266,9 @@
     "emojis": "👮‍♀️🇫🇷🤬🇧🇪👮‍♂️",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q250447"
+    "wikidata": "Q250447",
+    "year": 2010,
+    "directors": ["Dany Boon"]
   },
   {
     "id": 29,
@@ -229,7 +276,9 @@
     "emojis": "🇺🇸🛁🌹",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q25139"
+    "wikidata": "Q25139",
+    "year": 1999,
+    "directors": ["Sam Mendes"]
   },
   {
     "id": 30,
@@ -237,7 +286,8 @@
     "emojis": "👮📞",
     "author": "David",
     "type": "TvShow",
-    "wikidata": "Q478360"
+    "wikidata": "Q478360",
+    "year": 2002
   },
   {
     "id": 31,
@@ -245,7 +295,9 @@
     "emojis": "❤️🧊☠️",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q44578"
+    "wikidata": "Q44578",
+    "year": 1997,
+    "directors": ["James Cameron"]
   },
   {
     "id": 32,
@@ -253,7 +305,9 @@
     "emojis": "🐟🏔️",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q236728"
+    "wikidata": "Q236728",
+    "year": 2008,
+    "directors": ["Hayao Miyazaki"]
   },
   {
     "id": 33,
@@ -261,7 +315,9 @@
     "emojis": "🌍🙈🚀🗽",
     "author": "Anne-Lise & David",
     "type": "Movie",
-    "wikidata": "Q59534"
+    "wikidata": "Q59534",
+    "year": 1968,
+    "directors": ["Franklin J. Schaffner"]
   },
   {
     "id": 34,
@@ -269,7 +325,9 @@
     "emojis": "🦈🦷",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q189505"
+    "wikidata": "Q189505",
+    "year": 1975,
+    "directors": ["Steven Spielberg"]
   },
   {
     "id": 35,
@@ -277,7 +335,8 @@
     "emojis": "🇨🇴🦛👮",
     "author": "David",
     "type": "TvShow",
-    "wikidata": "Q20642206"
+    "wikidata": "Q20642206",
+    "year": 2015
   },
   {
     "id": 36,
@@ -285,7 +344,9 @@
     "emojis": "🤵🏼‍♂️🍸🔫🎰",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q844"
+    "wikidata": "Q844",
+    "year": 1962,
+    "directors": ["Terence Young"]
   },
   {
     "id": 37,
@@ -293,7 +354,9 @@
     "emojis": "🍖🎮",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q212965"
+    "wikidata": "Q212965",
+    "year": 2012,
+    "directors": ["Gary Ross"]
   },
   {
     "id": 38,
@@ -301,7 +364,9 @@
     "emojis": "💣🚌💨",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q108006"
+    "wikidata": "Q108006",
+    "year": 1994,
+    "directors": ["Jan de Bont"]
   },
   {
     "id": 39,
@@ -309,7 +374,9 @@
     "emojis": "🏬🛸🏬",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q105387"
+    "wikidata": "Q105387",
+    "year": 1996,
+    "directors": ["Roland Emmerich"]
   },
   {
     "id": 40,
@@ -317,7 +384,8 @@
     "emojis": "🦔🔵",
     "author": "David",
     "type": "Game",
-    "wikidata": "Q37123"
+    "wikidata": "Q37123",
+    "year": 1991
   },
   {
     "id": 41,
@@ -325,7 +393,9 @@
     "emojis": "🛸🎶🟧🟫",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q320588"
+    "wikidata": "Q320588",
+    "year": 1977,
+    "directors": ["Steven Spielberg"]
   },
   {
     "id": 42,
@@ -333,7 +403,8 @@
     "emojis": "🏠♠️♦️♣️♥️",
     "author": "David",
     "type": "TvShow",
-    "wikidata": "Q3330940"
+    "wikidata": "Q3330940",
+    "year": 2013
   },
   {
     "id": 43,
@@ -341,7 +412,9 @@
     "emojis": "💋🇷🇺",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q106571"
+    "wikidata": "Q106571",
+    "year": 1963,
+    "directors": ["Terence Young"]
   },
   {
     "id": 44,
@@ -349,7 +422,9 @@
     "emojis": "🍊🕘🛠",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q181086"
+    "wikidata": "Q181086",
+    "year": 1971,
+    "directors": ["Stanley Kubrick"]
   },
   {
     "id": 45,
@@ -357,7 +432,9 @@
     "emojis": "👧👦🌂🧳",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q209170"
+    "wikidata": "Q209170",
+    "year": 1964,
+    "directors": ["Robert Stevenson"]
   },
   {
     "id": 46,
@@ -365,7 +442,8 @@
     "emojis": "🏈🎓🤠",
     "author": "David",
     "type": "TvShow",
-    "wikidata": "Q4507"
+    "wikidata": "Q4507",
+    "year": 2006
   },
   {
     "id": 47,
@@ -373,7 +451,9 @@
     "emojis": "🪐🏀",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q207659"
+    "wikidata": "Q207659",
+    "year": 1996,
+    "directors": ["Joe Pytka"]
   },
   {
     "id": 48,
@@ -381,7 +461,8 @@
     "emojis": "🐁🐢🐢🐢🐢🍕",
     "author": "Anne-Lise",
     "type": "TvShow",
-    "wikidata": "Q249056"
+    "wikidata": "Q249056",
+    "year": 1987
   },
   {
     "id": 49,
@@ -389,7 +470,9 @@
     "emojis": "⚪️⚫️🕺💃📽",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q171861"
+    "wikidata": "Q171861",
+    "year": 2011,
+    "directors": ["Michel Hazanavicius"]
   },
   {
     "id": 50,
@@ -397,7 +480,9 @@
     "emojis": "🔓🐋",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q473628"
+    "wikidata": "Q473628",
+    "year": 1993,
+    "directors": ["Simon Wincer"]
   },
   {
     "id": 51,
@@ -405,7 +490,8 @@
     "emojis": "🇺🇸😱📚",
     "author": "David",
     "type": "TvShow",
-    "wikidata": "Q53922"
+    "wikidata": "Q53922",
+    "year": 2011
   },
   {
     "id": 52,
@@ -413,7 +499,9 @@
     "emojis": "👮🏼‍♂️✈️🏃🏻",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q208108"
+    "wikidata": "Q208108",
+    "year": 2002,
+    "directors": ["Steven Spielberg"]
   },
   {
     "id": 53,
@@ -421,7 +509,9 @@
     "emojis": "📚🌹🕰🕯",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q179673"
+    "wikidata": "Q179673",
+    "year": 1991,
+    "directors": ["Gary Trousdale", "Kirk Wise"]
   },
   {
     "id": 54,
@@ -429,7 +519,9 @@
     "emojis": "⭐👩‍🍼",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q3286391"
+    "wikidata": "Q3286391",
+    "year": 2018,
+    "directors": ["Bradley Cooper"]
   },
   {
     "id": 55,
@@ -437,7 +529,9 @@
     "emojis": "🎥🏃🏻‍♂️🌳",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q644554"
+    "wikidata": "Q644554",
+    "year": 1999,
+    "directors": ["Eduardo Sánchez", "Daniel Myrick"]
   },
   {
     "id": 56,
@@ -445,7 +539,9 @@
     "emojis": "🎰👑",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q151904"
+    "wikidata": "Q151904",
+    "year": 2006,
+    "directors": ["Martin Campbell"]
   },
   {
     "id": 57,
@@ -453,7 +549,9 @@
     "emojis": "👢👡👞👟🥾👠🥿",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q169012"
+    "wikidata": "Q169012",
+    "year": 2005,
+    "directors": ["Curtis Hanson"]
   },
   {
     "id": 58,
@@ -461,7 +559,8 @@
     "emojis": "🩸👮🏖️",
     "author": "David",
     "type": "TvShow",
-    "wikidata": "Q23577"
+    "wikidata": "Q23577",
+    "year": 2006
   },
   {
     "id": 59,
@@ -469,7 +568,9 @@
     "emojis": "👻🔫",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q108745"
+    "wikidata": "Q108745",
+    "year": 1984,
+    "directors": ["Ivan Reitman"]
   },
   {
     "id": 60,
@@ -477,7 +578,9 @@
     "emojis": "✈️🎄🧒🚓",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q105031"
+    "wikidata": "Q105031",
+    "year": 1990,
+    "directors": ["Chris Columbus"]
   },
   {
     "id": 61,
@@ -485,7 +588,8 @@
     "emojis": "🤖🛸👱🏻‍♀️",
     "author": "David",
     "type": "TvShow",
-    "wikidata": "Q237072"
+    "wikidata": "Q237072",
+    "year": 2003
   },
   {
     "id": 62,
@@ -493,7 +597,9 @@
     "emojis": "🐭🚗",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q1048958"
+    "wikidata": "Q1048958",
+    "year": 1999,
+    "directors": ["Rob Minkoff"]
   },
   {
     "id": 63,
@@ -501,7 +607,9 @@
     "emojis": "🚿🔪",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q163038"
+    "wikidata": "Q163038",
+    "year": 1960,
+    "directors": ["Alfred Hitchcock"]
   },
   {
     "id": 64,
@@ -509,7 +617,8 @@
     "emojis": "👒🏴‍☠️🪙",
     "author": "David",
     "type": "TvShow",
-    "wikidata": "Q710324"
+    "wikidata": "Q710324",
+    "year": 1999
   },
   {
     "id": 65,
@@ -517,7 +626,9 @@
     "emojis": "📺🕳️",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q212804"
+    "wikidata": "Q212804",
+    "year": 2002,
+    "directors": ["Gore Verbinski"]
   },
   {
     "id": 66,
@@ -525,7 +636,8 @@
     "emojis": "👽🚬",
     "author": "David",
     "type": "TvShow",
-    "wikidata": "Q2744"
+    "wikidata": "Q2744",
+    "year": 1993
   },
   {
     "id": 67,
@@ -533,7 +645,9 @@
     "emojis": "🐷🛩️",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q498375"
+    "wikidata": "Q498375",
+    "year": 1992,
+    "directors": ["Hayao Miyazaki"]
   },
   {
     "id": 68,
@@ -541,7 +655,9 @@
     "emojis": "👀👃👂👅👋",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q183063"
+    "wikidata": "Q183063",
+    "year": 1999,
+    "directors": ["M. Night Shyamalan"]
   },
   {
     "id": 69,
@@ -549,7 +665,9 @@
     "emojis": "👧🐇🕦🎩",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q189875"
+    "wikidata": "Q189875",
+    "year": 1951,
+    "directors": ["Clyde Geronimi", "Wilfred Jackson", "Hamilton Luske"]
   },
   {
     "id": 70,
@@ -557,7 +675,8 @@
     "emojis": "🪑🐉🧊🔥",
     "author": "David",
     "type": "TvShow",
-    "wikidata": "Q23572"
+    "wikidata": "Q23572",
+    "year": 2011
   },
   {
     "id": 71,
@@ -565,7 +684,9 @@
     "emojis": "🖥️🐰📞🕶️",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q83495"
+    "wikidata": "Q83495",
+    "year": 1999,
+    "directors": ["Lana Wachowski", "Lilly Wachowski"]
   },
   {
     "id": 72,
@@ -573,7 +694,9 @@
     "emojis": "👑🦁",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q36479"
+    "wikidata": "Q36479",
+    "year": 1994,
+    "directors": ["Roger Allers", "Rob Minkoff"]
   },
   {
     "id": 73,
@@ -581,7 +704,9 @@
     "emojis": "⚛️🇯🇵🍬🥹",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q274520"
+    "wikidata": "Q274520",
+    "year": 1988,
+    "directors": ["Isao Takahata"]
   },
   {
     "id": 74,
@@ -589,7 +714,9 @@
     "emojis": "👴🏻🏠🎈",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q174811"
+    "wikidata": "Q174811",
+    "year": 2009,
+    "directors": ["Pete Docter", "Bob Peterson"]
   },
   {
     "id": 75,
@@ -597,7 +724,8 @@
     "emojis": "🚐🇮🇹🪠",
     "author": "Anne-Lise",
     "type": "TvShow",
-    "wikidata": "Q1623411"
+    "wikidata": "Q1623411",
+    "year": 1984
   },
   {
     "id": 76,
@@ -605,7 +733,9 @@
     "emojis": "🔔🥊",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q188652"
+    "wikidata": "Q188652",
+    "year": 1976,
+    "directors": ["John G. Avildsen"]
   },
   {
     "id": 77,
@@ -613,7 +743,9 @@
     "emojis": "🧥🎳",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q337078"
+    "wikidata": "Q337078",
+    "year": 1998,
+    "directors": ["Joel Coen", "Ethan Coen"]
   },
   {
     "id": 78,
@@ -621,7 +753,8 @@
     "emojis": "🐉🔮",
     "author": "Anne-Lise",
     "type": "TvShow",
-    "wikidata": "Q239506"
+    "wikidata": "Q239506",
+    "year": 1986
   },
   {
     "id": 79,
@@ -629,7 +762,9 @@
     "emojis": "📰⛪🧒",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q18154496"
+    "wikidata": "Q18154496",
+    "year": 2015,
+    "directors": ["Tom McCarthy"]
   },
   {
     "id": 80,
@@ -637,7 +772,9 @@
     "emojis": "🐀🔪🥕🍅",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q170035"
+    "wikidata": "Q170035",
+    "year": 2007,
+    "directors": ["Brad Bird", "Jan Pinkava"]
   },
   {
     "id": 81,
@@ -645,7 +782,9 @@
     "emojis": "🚶🌲🚌🥶",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q269912"
+    "wikidata": "Q269912",
+    "year": 2007,
+    "directors": ["Sean Penn"]
   },
   {
     "id": 82,
@@ -653,7 +792,8 @@
     "emojis": "👗👧👧👦",
     "author": "Anne-Lise",
     "type": "TvShow",
-    "wikidata": "Q464865"
+    "wikidata": "Q464865",
+    "year": 1993
   },
   {
     "id": 83,
@@ -661,7 +801,9 @@
     "emojis": "🐀🟢",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q208263"
+    "wikidata": "Q208263",
+    "year": 1999,
+    "directors": ["Frank Darabont"]
   },
   {
     "id": 84,
@@ -669,7 +811,9 @@
     "emojis": "🪄🦉🏰",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q216930"
+    "wikidata": "Q216930",
+    "year": 2001,
+    "directors": ["Chris Columbus"]
   },
   {
     "id": 85,
@@ -677,7 +821,9 @@
     "emojis": "🖼️👨🏻❌👴🏻",
     "author": "Anne-Lise & David",
     "type": "Movie",
-    "wikidata": "Q921510"
+    "wikidata": "Q921510",
+    "year": 2009,
+    "directors": ["Oliver Parker"]
   },
   {
     "id": 86,
@@ -685,7 +831,8 @@
     "emojis": "💀📓",
     "author": "Anne-Lise",
     "type": "TvShow",
-    "wikidata": "Q1834"
+    "wikidata": "Q1834",
+    "year": 2003
   },
   {
     "id": 87,
@@ -693,7 +840,9 @@
     "emojis": "👮‍♂️🎓",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q1248429"
+    "wikidata": "Q1248429",
+    "year": 1984,
+    "directors": ["Hugh Wilson"]
   },
   {
     "id": 88,
@@ -701,7 +850,8 @@
     "emojis": "✋🖤👧🏻",
     "author": "Anne-Lise",
     "type": "TvShow",
-    "wikidata": "Q105553568"
+    "wikidata": "Q105553568",
+    "year": 2022
   },
   {
     "id": 89,
@@ -709,7 +859,9 @@
     "emojis": "🐚🐚🐚",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q470891"
+    "wikidata": "Q470891",
+    "year": 1993,
+    "directors": ["Marco Brambilla"]
   },
   {
     "id": 90,
@@ -717,7 +869,8 @@
     "emojis": "👨🏻🦀🧪💊",
     "author": "Anne-Lise",
     "type": "TvShow",
-    "wikidata": "Q1079"
+    "wikidata": "Q1079",
+    "year": 2008
   },
   {
     "id": 91,
@@ -725,7 +878,9 @@
     "emojis": "👻🏺",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q49003"
+    "wikidata": "Q49003",
+    "year": 1990,
+    "directors": ["Jerry Zucker"]
   },
   {
     "id": 92,
@@ -733,7 +888,8 @@
     "emojis": "🦾💀🦅",
     "author": "Anne-Lise",
     "type": "TvShow",
-    "wikidata": "Q17572811"
+    "wikidata": "Q17572811",
+    "year": 2016
   },
   {
     "id": 93,
@@ -741,7 +897,9 @@
     "emojis": "🪖🐋",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q243439"
+    "wikidata": "Q243439",
+    "year": 1987,
+    "directors": ["Stanley Kubrick"]
   },
   {
     "id": 94,
@@ -749,7 +907,9 @@
     "emojis": "📞🔪",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q27411"
+    "wikidata": "Q27411",
+    "year": 1996,
+    "directors": ["Wes Craven"]
   },
   {
     "id": 95,
@@ -757,7 +917,9 @@
     "emojis": "🗡️🏟️🌾",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q128518"
+    "wikidata": "Q128518",
+    "year": 2000,
+    "directors": ["Ridley Scott"]
   },
   {
     "id": 96,
@@ -765,7 +927,9 @@
     "emojis": "👄👔✏️🪢",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q14566553"
+    "wikidata": "Q14566553",
+    "year": 2015,
+    "directors": ["Sam Taylor-Johnson"]
   },
   {
     "id": 97,
@@ -773,7 +937,9 @@
     "emojis": "💃🐺",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q20456"
+    "wikidata": "Q20456",
+    "year": 1990,
+    "directors": ["Kevin Costner"]
   },
   {
     "id": 98,
@@ -781,7 +947,9 @@
     "emojis": "🏝💍🎶",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q188850"
+    "wikidata": "Q188850",
+    "year": 2008,
+    "directors": ["Phyllida Lloyd"]
   },
   {
     "id": 99,
@@ -789,7 +957,8 @@
     "emojis": "🚰🍄🐢⭐",
     "author": "David",
     "type": "Game",
-    "wikidata": "Q4802838"
+    "wikidata": "Q4802838",
+    "year": 1985
   },
   {
     "id": 100,
@@ -797,7 +966,9 @@
     "emojis": "🪝",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q646389"
+    "wikidata": "Q646389",
+    "year": 1991,
+    "directors": ["Steven Spielberg"]
   },
   {
     "id": 101,
@@ -805,7 +976,8 @@
     "emojis": "🔺⭕🟥",
     "author": "Anne-Lise",
     "type": "TvShow",
-    "wikidata": "Q106582931"
+    "wikidata": "Q106582931",
+    "year": 2021
   },
   {
     "id": 102,
@@ -813,7 +985,9 @@
     "emojis": "🤐🐑",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q133654"
+    "wikidata": "Q133654",
+    "year": 1991,
+    "directors": ["Jonathan Demme"]
   },
   {
     "id": 103,
@@ -821,7 +995,9 @@
     "emojis": "🛷🇯🇲",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q282748"
+    "wikidata": "Q282748",
+    "year": 1993,
+    "directors": ["Jon Turteltaub"]
   },
   {
     "id": 104,
@@ -829,7 +1005,9 @@
     "emojis": "📖👘",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q45839"
+    "wikidata": "Q45839",
+    "year": 2005,
+    "directors": ["Rob Marshall"]
   },
   {
     "id": 105,
@@ -837,7 +1015,9 @@
     "emojis": "🏄‍♂️🏦",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q1146552"
+    "wikidata": "Q1146552",
+    "year": 1991,
+    "directors": ["Kathryn Bigelow"]
   },
   {
     "id": 106,
@@ -845,7 +1025,9 @@
     "emojis": "💃🐘📽",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q107119206"
+    "wikidata": "Q107119206",
+    "year": 2022,
+    "directors": ["Damien Chazelle"]
   },
   {
     "id": 107,
@@ -853,7 +1035,9 @@
     "emojis": "👩🏽👩👩‍🦰👩🏻👩🏼👩‍🦳👱‍♀️👩🏼‍🦱",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q274895"
+    "wikidata": "Q274895",
+    "year": 2002,
+    "directors": ["François Ozon"]
   },
   {
     "id": 108,
@@ -861,7 +1045,8 @@
     "emojis": "🌂👢",
     "author": "Anne-Lise",
     "type": "TvShow",
-    "wikidata": "Q113700"
+    "wikidata": "Q113700",
+    "year": 1961
   },
   {
     "id": 109,
@@ -869,7 +1054,9 @@
     "emojis": "👑🎙️💂🏻‍♀️",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q160060"
+    "wikidata": "Q160060",
+    "year": 2010,
+    "directors": ["Tom Hooper"]
   },
   {
     "id": 110,
@@ -877,7 +1064,9 @@
     "emojis": "⌛️🐍🤠",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q2562640"
+    "wikidata": "Q2562640",
+    "year": 1981,
+    "directors": ["Steven Spielberg"]
   },
   {
     "id": 111,
@@ -885,7 +1074,9 @@
     "emojis": "🧸🍺",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q641760"
+    "wikidata": "Q641760",
+    "year": 2012,
+    "directors": ["Seth MacFarlane"]
   },
   {
     "id": 112,
@@ -893,7 +1084,9 @@
     "emojis": "🧒🏻⌛⏪🤖",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q162255"
+    "wikidata": "Q162255",
+    "year": 1984,
+    "directors": ["James Cameron"]
   },
   {
     "id": 113,
@@ -901,7 +1094,9 @@
     "emojis": "🤠🧑‍🚀🥔🦖",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q171048"
+    "wikidata": "Q171048",
+    "year": 1995,
+    "directors": ["John Lasseter"]
   },
   {
     "id": 114,
@@ -909,7 +1104,9 @@
     "emojis": "⛪👩🏾🎶",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q776302"
+    "wikidata": "Q776302",
+    "year": 1992,
+    "directors": ["Emile Ardolino"]
   },
   {
     "id": 115,
@@ -917,7 +1114,9 @@
     "emojis": "🍺🍷🍹🍸",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q69303989"
+    "wikidata": "Q69303989",
+    "year": 2020,
+    "directors": ["Thomas Vinterberg"]
   },
   {
     "id": 116,
@@ -925,7 +1124,9 @@
     "emojis": "🪵🦗",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q4341553"
+    "wikidata": "Q4341553",
+    "year": 1940,
+    "directors": ["Ben Sharpsteen", "Hamilton Luske"]
   },
   {
     "id": 117,
@@ -933,7 +1134,9 @@
     "emojis": "🕴🏻🕴🏻🎶",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q109767"
+    "wikidata": "Q109767",
+    "year": 1980,
+    "directors": ["John Landis"]
   },
   {
     "id": 118,
@@ -941,7 +1144,9 @@
     "emojis": "🫳🏻",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q1210947"
+    "wikidata": "Q1210947",
+    "year": 1991,
+    "directors": ["Barry Sonnenfeld"]
   },
   {
     "id": 119,
@@ -949,7 +1154,9 @@
     "emojis": "🗓️🔁",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q488655"
+    "wikidata": "Q488655",
+    "year": 1993,
+    "directors": ["Harold Ramis"]
   },
   {
     "id": 120,
@@ -957,7 +1164,9 @@
     "emojis": "🪑🧊",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q146673"
+    "wikidata": "Q146673",
+    "year": 1992,
+    "directors": ["Paul Verhoeven"]
   },
   {
     "id": 121,
@@ -965,7 +1174,9 @@
     "emojis": "🐠🧜‍♀️🦀",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q190135"
+    "wikidata": "Q190135",
+    "year": 1989,
+    "directors": ["John Musker", "Ron Clements"]
   },
   {
     "id": 122,
@@ -973,7 +1184,9 @@
     "emojis": "🌳🏹💰",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q19090"
+    "wikidata": "Q19090",
+    "year": 1973,
+    "directors": ["Wolfgang Reitherman"]
   },
   {
     "id": 123,
@@ -981,7 +1194,9 @@
     "emojis": "🎻🛖",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q934036"
+    "wikidata": "Q934036",
+    "year": 1971,
+    "directors": ["Norman Jewison"]
   },
   {
     "id": 124,
@@ -989,7 +1204,9 @@
     "emojis": "🗿🖼️🐎🔦",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q387601"
+    "wikidata": "Q387601",
+    "year": 2006,
+    "directors": ["Shawn Levy"]
   },
   {
     "id": 125,
@@ -997,7 +1214,9 @@
     "emojis": "🎭🐕🟢",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q219421"
+    "wikidata": "Q219421",
+    "year": 1994,
+    "directors": ["Chuck Russell"]
   },
   {
     "id": 126,
@@ -1005,7 +1224,9 @@
     "emojis": "🔥💧🌋💨❓",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q106506"
+    "wikidata": "Q106506",
+    "year": 1997,
+    "directors": ["Luc Besson"]
   },
   {
     "id": 127,
@@ -1013,7 +1234,9 @@
     "emojis": "🕶️",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q135932"
+    "wikidata": "Q135932",
+    "year": 1933,
+    "directors": ["James Whale"]
   },
   {
     "id": 128,
@@ -1021,7 +1244,9 @@
     "emojis": "🤵🏾‍♂️🤵🏻‍♂️🛸👽",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q51416"
+    "wikidata": "Q51416",
+    "year": 1997,
+    "directors": ["Barry Sonnenfeld"]
   },
   {
     "id": 129,
@@ -1029,7 +1254,8 @@
     "emojis": "👩🏻👩🏻👩🏻📖",
     "author": "Anne-Lise",
     "type": "TvShow",
-    "wikidata": "Q162371"
+    "wikidata": "Q162371",
+    "year": 1998
   },
   {
     "id": 130,
@@ -1037,7 +1263,9 @@
     "emojis": "🇺🇲🥧",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q220713"
+    "wikidata": "Q220713",
+    "year": 1999,
+    "directors": ["Paul Weitz", "Chris Weitz"]
   },
   {
     "id": 131,
@@ -1045,7 +1273,9 @@
     "emojis": "☄️🌍🧑🏻‍🚀💣",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q208344"
+    "wikidata": "Q208344",
+    "year": 1998,
+    "directors": ["Michael Bay"]
   },
   {
     "id": 132,
@@ -1053,7 +1283,9 @@
     "emojis": "👩🏻‍🦰👨🏼🎼❤️🎹😭",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q20856802"
+    "wikidata": "Q20856802",
+    "year": 2016,
+    "directors": ["Damien Chazelle"]
   },
   {
     "id": 133,
@@ -1061,7 +1293,9 @@
     "emojis": "🔎🎩",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q200396"
+    "wikidata": "Q200396",
+    "year": 2009,
+    "directors": ["Guy Ritchie"]
   },
   {
     "id": 134,
@@ -1069,7 +1303,9 @@
     "emojis": "💇🏻‍♀️⛩️🐉",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q537407"
+    "wikidata": "Q537407",
+    "year": 1998,
+    "directors": ["Barry Cook", "Tony Bancroft"]
   },
   {
     "id": 135,
@@ -1077,7 +1313,8 @@
     "emojis": "🏥👮🏻🧟‍♂️",
     "author": "David",
     "type": "TvShow",
-    "wikidata": "Q232737"
+    "wikidata": "Q232737",
+    "year": 2003
   },
   {
     "id": 136,
@@ -1085,7 +1322,8 @@
     "emojis": "🛟🌴🌊👙",
     "author": "David",
     "type": "TvShow",
-    "wikidata": "Q223320"
+    "wikidata": "Q223320",
+    "year": 1989
   },
   {
     "id": 137,
@@ -1093,7 +1331,8 @@
     "emojis": "✈️🏝️🐻‍❄️",
     "author": "David",
     "type": "TvShow",
-    "wikidata": "Q23567"
+    "wikidata": "Q23567",
+    "year": 2004
   },
   {
     "id": 138,
@@ -1101,7 +1340,8 @@
     "emojis": "🛡️",
     "author": "David",
     "type": "TvShow",
-    "wikidata": "Q265152"
+    "wikidata": "Q265152",
+    "year": 2002
   },
   {
     "id": 139,
@@ -1109,7 +1349,8 @@
     "emojis": "⚫🪞",
     "author": "David",
     "type": "TvShow",
-    "wikidata": "Q558112"
+    "wikidata": "Q558112",
+    "year": 2011
   },
   {
     "id": 140,
@@ -1117,7 +1358,8 @@
     "emojis": "👼🔥😈🌍👩‍⚖️",
     "author": "David",
     "type": "TvShow",
-    "wikidata": "Q22908690"
+    "wikidata": "Q22908690",
+    "year": 2016
   },
   {
     "id": 141,
@@ -1125,7 +1367,9 @@
     "emojis": "🤖🔄🚗",
     "author": "Anne-Lise & David",
     "type": "Movie",
-    "wikidata": "Q171453"
+    "wikidata": "Q171453",
+    "year": 2007,
+    "directors": ["Michael Bay"]
   },
   {
     "id": 142,
@@ -1133,7 +1377,9 @@
     "emojis": "🎅🏻🟢",
     "author": "Anne-Lise & David",
     "type": "Movie",
-    "wikidata": "Q131864"
+    "wikidata": "Q131864",
+    "year": 2000,
+    "directors": ["Ron Howard"]
   },
   {
     "id": 143,
@@ -1141,7 +1387,9 @@
     "emojis": "🤠🇦🇺🔪🐊",
     "author": "Anne-Lise & David",
     "type": "Movie",
-    "wikidata": "Q615254"
+    "wikidata": "Q615254",
+    "year": 1986,
+    "directors": ["Peter Faiman"]
   },
   {
     "id": 144,
@@ -1149,7 +1397,9 @@
     "emojis": "👩🏼‍🦱👱🏻‍♀️🚘🛣️",
     "author": "Anne-Lise & David",
     "type": "Movie",
-    "wikidata": "Q658041"
+    "wikidata": "Q658041",
+    "year": 1991,
+    "directors": ["Ridley Scott"]
   },
   {
     "id": 145,
@@ -1157,7 +1407,9 @@
     "emojis": "🧒🏼🩰🥊",
     "author": "Anne-Lise & David",
     "type": "Movie",
-    "wikidata": "Q458629"
+    "wikidata": "Q458629",
+    "year": 2000,
+    "directors": ["Stephen Daldry"]
   },
   {
     "id": 146,
@@ -1165,7 +1417,9 @@
     "emojis": "👴🏻🔎⛪🌹",
     "author": "Anne-Lise & David",
     "type": "Movie",
-    "wikidata": "Q155018"
+    "wikidata": "Q155018",
+    "year": 1986,
+    "directors": ["Jean-Jacques Annaud"]
   },
   {
     "id": 147,
@@ -1173,7 +1427,8 @@
     "emojis": "🍎🏡♀️",
     "author": "David",
     "type": "TvShow",
-    "wikidata": "Q131758"
+    "wikidata": "Q131758",
+    "year": 2004
   },
   {
     "id": 148,
@@ -1181,7 +1436,8 @@
     "emojis": "🏹🟢",
     "author": "David",
     "type": "TvShow",
-    "wikidata": "Q552314"
+    "wikidata": "Q552314",
+    "year": 2012
   },
   {
     "id": 149,
@@ -1189,7 +1445,9 @@
     "emojis": "🧔🏼‍♂️🙌🏻🌊🌊",
     "author": "Anne-Lise & David",
     "type": "Movie",
-    "wikidata": "Q746733"
+    "wikidata": "Q746733",
+    "year": 1956,
+    "directors": ["Cecil B. DeMille"]
   },
   {
     "id": 150,
@@ -1197,7 +1455,9 @@
     "emojis": "🎅🏻💀🎃",
     "author": "Anne-Lise & David",
     "type": "Movie",
-    "wikidata": "Q322328"
+    "wikidata": "Q322328",
+    "year": 1993,
+    "directors": ["Henry Selick"]
   },
   {
     "id": 151,
@@ -1205,7 +1465,8 @@
     "emojis": "♟️👩🏻‍🦰",
     "author": "David",
     "type": "TvShow",
-    "wikidata": "Q85808226"
+    "wikidata": "Q85808226",
+    "year": 2020
   },
   {
     "id": 152,
@@ -1213,7 +1474,9 @@
     "emojis": "👨🏻❤️🖥️",
     "author": "Anne-Lise & David",
     "type": "Movie",
-    "wikidata": "Q788822"
+    "wikidata": "Q788822",
+    "year": 2013,
+    "directors": ["Spike Jonze"]
   },
   {
     "id": 153,
@@ -1221,7 +1484,8 @@
     "emojis": "⚫▶️🟠",
     "author": "David",
     "type": "TvShow",
-    "wikidata": "Q7099650"
+    "wikidata": "Q7099650",
+    "year": 2013
   },
   {
     "id": 154,
@@ -1229,7 +1493,9 @@
     "emojis": "🚢📻🇬🇧",
     "author": "Anne-Lise & David",
     "type": "Movie",
-    "wikidata": "Q856805"
+    "wikidata": "Q856805",
+    "year": 2009,
+    "directors": ["Richard Curtis"]
   },
   {
     "id": 155,
@@ -1237,7 +1503,8 @@
     "emojis": "⛰️⛰️",
     "author": "David",
     "type": "TvShow",
-    "wikidata": "Q2085"
+    "wikidata": "Q2085",
+    "year": 1990
   },
   {
     "id": 156,
@@ -1245,7 +1512,9 @@
     "emojis": "🟡🟣🟠⚪🟤🔵",
     "author": "Anne-Lise & David",
     "type": "Movie",
-    "wikidata": "Q72962"
+    "wikidata": "Q72962",
+    "year": 1992,
+    "directors": ["Quentin Tarantino"]
   },
   {
     "id": 157,
@@ -1253,7 +1522,8 @@
     "emojis": "🧸🍽️👨🏻‍🍳",
     "author": "David",
     "type": "TvShow",
-    "wikidata": "Q112761982"
+    "wikidata": "Q112761982",
+    "year": 2022
   },
   {
     "id": 158,
@@ -1261,7 +1531,9 @@
     "emojis": "🥸🫖🚂",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q3241699"
+    "wikidata": "Q3241699",
+    "year": 1974,
+    "directors": ["Sidney Lumet"]
   },
   {
     "id": 159,
@@ -1269,7 +1541,8 @@
     "emojis": "🏝️🥚🐟⚔️",
     "author": "David",
     "type": "Game",
-    "wikidata": "Q1060323"
+    "wikidata": "Q1060323",
+    "year": 1993
   },
   {
     "id": 160,
@@ -1277,7 +1550,8 @@
     "emojis": "🐈📰",
     "author": "David",
     "type": "TvShow",
-    "wikidata": "Q427702"
+    "wikidata": "Q427702",
+    "year": 1996
   },
   {
     "id": 161,
@@ -1285,7 +1559,8 @@
     "emojis": "👨🏻‍✈️➡️👨🏻‍⚕️➡️👨🏻‍🚒",
     "author": "David",
     "type": "TvShow",
-    "wikidata": "Q457638"
+    "wikidata": "Q457638",
+    "year": 1996
   },
   {
     "id": 162,
@@ -1293,7 +1568,8 @@
     "emojis": "⚫👼🏻",
     "author": "David",
     "type": "TvShow",
-    "wikidata": "Q578623"
+    "wikidata": "Q578623",
+    "year": 2000
   },
   {
     "id": 163,
@@ -1301,7 +1577,8 @@
     "emojis": "🦴",
     "author": "David",
     "type": "TvShow",
-    "wikidata": "Q207803"
+    "wikidata": "Q207803",
+    "year": 2005
   },
   {
     "id": 164,
@@ -1309,7 +1586,8 @@
     "emojis": "🇺🇸⚛️💥",
     "author": "David",
     "type": "TvShow",
-    "wikidata": "Q221237"
+    "wikidata": "Q221237",
+    "year": 2006
   },
   {
     "id": 165,
@@ -1317,7 +1595,8 @@
     "emojis": "✒️👮🏻",
     "author": "David",
     "type": "TvShow",
-    "wikidata": "Q386880"
+    "wikidata": "Q386880",
+    "year": 2009
   },
   {
     "id": 166,
@@ -1325,7 +1604,8 @@
     "emojis": "🇵🇪👁️👂👅🖐️👃",
     "author": "David",
     "type": "TvShow",
-    "wikidata": "Q592743"
+    "wikidata": "Q592743",
+    "year": 1996
   },
   {
     "id": 167,
@@ -1333,7 +1613,9 @@
     "emojis": "🦇🐕🩸",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q829996"
+    "wikidata": "Q829996",
+    "year": 1983,
+    "directors": ["Lewis Teague"]
   },
   {
     "id": 168,
@@ -1341,7 +1623,9 @@
     "emojis": "🤮🛌✝️",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q274167"
+    "wikidata": "Q274167",
+    "year": 1973,
+    "directors": ["William Friedkin"]
   },
   {
     "id": 169,
@@ -1349,7 +1633,9 @@
     "emojis": "🤡🧩",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q486239"
+    "wikidata": "Q486239",
+    "year": 2003,
+    "directors": ["James Wan"]
   },
   {
     "id": 170,
@@ -1357,7 +1643,9 @@
     "emojis": "🪝🩸☀️",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q302174"
+    "wikidata": "Q302174",
+    "year": 1997,
+    "directors": ["Jim Gillespie"]
   },
   {
     "id": 171,
@@ -1365,7 +1653,9 @@
     "emojis": "🚀🌚",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q244971"
+    "wikidata": "Q244971",
+    "year": 1902,
+    "directors": ["Georges Méliès"]
   },
   {
     "id": 172,
@@ -1373,7 +1663,9 @@
     "emojis": "🧛🏻‍♂️",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q279378"
+    "wikidata": "Q279378",
+    "year": 1931,
+    "directors": ["Tod Browning"]
   },
   {
     "id": 173,
@@ -1381,7 +1673,9 @@
     "emojis": "❄️⛏️🍎",
     "author": "Anne-Lise & David",
     "type": "Movie",
-    "wikidata": "Q134430"
+    "wikidata": "Q134430",
+    "year": 1937,
+    "directors": ["David Hand"]
   },
   {
     "id": 174,
@@ -1389,7 +1683,9 @@
     "emojis": "🦁👠🏠🌈🎶",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q193695"
+    "wikidata": "Q193695",
+    "year": 1939,
+    "directors": ["Victor Fleming"]
   },
   {
     "id": 175,
@@ -1397,7 +1693,9 @@
     "emojis": "🪆",
     "author": "David",
     "type": "Movie",
-    "wikidata": "Q776085"
+    "wikidata": "Q776085",
+    "year": 2005,
+    "directors": ["Cédric Klapisch"]
   },
   {
     "id": 176,
@@ -1405,7 +1703,9 @@
     "emojis": "🧹🪣🪄",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q943192"
+    "wikidata": "Q943192",
+    "year": 1940,
+    "directors": ["Ben Sharpsteen"]
   },
   {
     "id": 177,
@@ -1413,7 +1713,9 @@
     "emojis": "🐘🪽🎪",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q40895"
+    "wikidata": "Q40895",
+    "year": 1941,
+    "directors": ["Ben Sharpsteen"]
   },
   {
     "id": 178,
@@ -1421,7 +1723,9 @@
     "emojis": "🎶☔",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q309153"
+    "wikidata": "Q309153",
+    "year": 1952,
+    "directors": ["Gene Kelly", "Stanley Donen"]
   },
   {
     "id": 179,
@@ -1429,7 +1733,9 @@
     "emojis": "🪟🔭",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q34414"
+    "wikidata": "Q34414",
+    "year": 1954,
+    "directors": ["Alfred Hitchcock"]
   },
   {
     "id": 180,
@@ -1437,7 +1743,9 @@
     "emojis": "🏔️🎸🎵",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q60072"
+    "wikidata": "Q60072",
+    "year": 1965,
+    "directors": ["Robert Wise"]
   },
   {
     "id": 181,
@@ -1445,7 +1753,9 @@
     "emojis": "🐍🐻🦧🐺🐅",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q199839"
+    "wikidata": "Q199839",
+    "year": 1967,
+    "directors": ["Wolfgang Reitherman"]
   },
   {
     "id": 182,
@@ -1453,7 +1763,9 @@
     "emojis": "🏍️🏍️🛣️",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q503638"
+    "wikidata": "Q503638",
+    "year": 1969,
+    "directors": ["Dennis Hopper"]
   },
   {
     "id": 183,
@@ -1461,7 +1773,9 @@
     "emojis": "🪙🪑🎩",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q918363"
+    "wikidata": "Q918363",
+    "year": 1972,
+    "directors": ["Bob Fosse"]
   },
   {
     "id": 184,
@@ -1469,7 +1783,9 @@
     "emojis": "🕺🏻",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q47654"
+    "wikidata": "Q47654",
+    "year": 1977,
+    "directors": ["John Badham"]
   },
   {
     "id": 185,
@@ -1477,7 +1793,9 @@
     "emojis": "🎃🔪",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q221103"
+    "wikidata": "Q221103",
+    "year": 1978,
+    "directors": ["John Carpenter"]
   },
   {
     "id": 186,
@@ -1485,7 +1803,9 @@
     "emojis": "📺",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q497622"
+    "wikidata": "Q497622",
+    "year": 1982,
+    "directors": ["Tobe Hooper"]
   },
   {
     "id": 187,
@@ -1493,7 +1813,9 @@
     "emojis": "🪰",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q468700"
+    "wikidata": "Q468700",
+    "year": 1986,
+    "directors": ["David Cronenberg"]
   },
   {
     "id": 188,
@@ -1501,6 +1823,8 @@
     "emojis": "🐰💃🏻🚕🕵🏻",
     "author": "Anne-Lise",
     "type": "Movie",
-    "wikidata": "Q379873"
+    "wikidata": "Q379873",
+    "year": 1988,
+    "directors": ["Robert Zemeckis"]
   }
 ]

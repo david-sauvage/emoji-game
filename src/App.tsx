@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Grid, type Filters } from './Grid';
 import { useLang } from './i18n';
 import { shuffledOrder } from './order';
-import { getSeed, useProgress } from './progress';
+import { getSeed, useHintsSeen, useProgress } from './progress';
 import { RIDDLE_TYPES, riddles } from './riddles';
 import { RiddleView } from './RiddleView';
 import { gridHref, riddleHref, useRoute } from './route';
@@ -10,6 +10,7 @@ import { gridHref, riddleHref, useRoute } from './route';
 export default function App() {
   const { lang, t, toggleLang } = useLang();
   const { solved, givenUp, statusOf, markSolved, markGivenUp } = useProgress();
+  const { hintsSeen, showHint } = useHintsSeen();
   const route = useRoute();
   const [filters, setFilters] = useState<Filters>({ type: 'all', status: 'all' });
 
@@ -117,6 +118,8 @@ export default function App() {
           status={statusOf(current.id)}
           onSolve={markSolved}
           onGiveUp={markGivenUp}
+          hintsSeen={hintsSeen(current.id)}
+          onHint={showHint}
           nextId={nextId}
           lang={lang}
           t={t}

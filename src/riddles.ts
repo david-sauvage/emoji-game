@@ -13,6 +13,19 @@ export interface Riddle {
   type: RiddleType;
   /** Wikidata item of the work (e.g. "Q13417189"), used to link to its Wikipedia article in any language. */
   wikidata: string;
+  /** Hint: year the work came out (a TV show's first season, a franchise's first work). */
+  year: number;
+  /** Hint, movies only: the director or directors as credited, by their usual name. */
+  directors?: string[];
+}
+
+export type Hint = { kind: 'year'; year: number } | { kind: 'directors'; names: string[] };
+
+/** The hints of a riddle, from the vaguest to the most telling. */
+export function hintsOf(riddle: Riddle): Hint[] {
+  const hints: Hint[] = [{ kind: 'year', year: riddle.year }];
+  if (riddle.directors?.length) hints.push({ kind: 'directors', names: riddle.directors });
+  return hints;
 }
 
 // JSON imports are typed loosely; riddles.test.ts checks the data matches this shape.

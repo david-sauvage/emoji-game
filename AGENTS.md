@@ -8,13 +8,14 @@ Web game (React + Vite, no backend), deployed to GitHub Pages on every push to `
 
 ## The answer stays secret
 
-A riddle's answer appears only once the riddle is solved or given up: never before in the URL, the tab title, the DOM, an `aria-label`, a tooltip or the page metadata. That is why riddles have numbers rather than slugs.
+A riddle's answer appears only once the riddle is solved or given up: never before in the URL, the tab title, the DOM, an `aria-label`, a tooltip or the page metadata. That is why riddles have numbers rather than slugs. Hints follow the same rule: one enters the DOM only once the player has asked for it.
 
 ## Riddle data (`src/data/riddles.json`)
 
 - **`id`**: a new riddle takes the highest existing `id` + 1. An `id` is permanent: players' progress is keyed on it and it appears in shared URLs. A removed riddle leaves its number unused.
 - **`title`**: the original title first, then the translations and common variants accepted as a guess.
 - **`wikidata`**: the item of the work itself, checked on Wikidata (the right film among namesakes, the adaptation the emojis point to).
+- **`year`** and, for movies only, **`directors`**: the hints. `node scripts/fetch-hints.mjs` fills them from Wikidata for riddles that lack them, then lists the cases to review by hand. For a franchise, they are those of its first work; for a movie, the directors credited as such (an animated feature's supervising director, not every sequence director).
 - `src/riddles.test.ts` checks the shape of the data; it cannot tell whether a Wikidata item is the right one.
 
 ## Deliberate technical choices
