@@ -7,6 +7,8 @@ const LANG_KEY = 'emoji-game.lang';
 
 const fr = {
   appTitle: 'Emoji Game',
+  pageTitle: 'Emoji Game : devine le film, la série ou le jeu vidéo en emojis',
+  riddlePageTitle: (id: number) => `Énigme n°${id} · Emoji Game`,
   tagline: 'Devine le film, la série ou le jeu vidéo caché derrière les emojis.',
   solvedCount: (n: number, total: number) => `${n} / ${total} résolues`,
   types: { Movie: 'Film', TvShow: 'Série TV', Game: 'Jeu vidéo' } as Record<RiddleType, string>,
@@ -33,6 +35,8 @@ const fr = {
 
 const en: typeof fr = {
   appTitle: 'Emoji Game',
+  pageTitle: 'Emoji Game: guess the movie, TV show or video game in emojis',
+  riddlePageTitle: (id) => `Riddle #${id} · Emoji Game`,
   tagline: 'Guess the movie, TV show or video game hidden behind the emojis.',
   solvedCount: (n, total) => `${n} / ${total} solved`,
   types: { Movie: 'Movie', TvShow: 'TV show', Game: 'Video game' },

@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Grid, type Filters } from './Grid';
 import { useLang } from './i18n';
 import { shuffledOrder } from './order';
@@ -29,6 +29,10 @@ export default function App() {
   };
 
   const current = route.name === 'riddle' ? riddles.find((r) => r.id === route.id) : undefined;
+
+  useEffect(() => {
+    document.title = current ? t.riddlePageTitle(current.id) : t.pageTitle;
+  }, [current, t]);
 
   // Next unsolved riddle after the current one, in grid order, within the selected type.
   const nextId = useMemo(() => {

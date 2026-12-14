@@ -4,11 +4,41 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#1b1530" />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>" />
-    <title>Emoji Game</title>
+    <title>Emoji Game : devine le film, la série ou le jeu vidéo en emojis</title>
+    <meta
+      name="description"
+      content="Jeu gratuit de devinettes en emojis : retrouve le film, la série TV ou le jeu vidéo caché derrière chaque suite d'emojis. Sans inscription, en français et en anglais."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Emoji Game" />
+    <meta property="og:title" content="Emoji Game : devine le film, la série ou le jeu vidéo en emojis" />
+    <meta
+      property="og:description"
+      content="Retrouve le film, la série TV ou le jeu vidéo caché derrière chaque suite d'emojis."
+    />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Emoji Game : 🎬🎮📺" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- canonical, og:url, og:image and JSON-LD need the site's absolute URL: added at build time, see vite.config.ts. -->
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <h1>Emoji Game</h1>
+      <p>
+        Devine le film, la série TV ou le jeu vidéo caché derrière chaque suite d'emojis. Ce jeu a besoin de JavaScript.
+      </p>
+      <p lang="en">Guess the movie, TV show or video game hidden behind the emojis. This game needs JavaScript.</p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
