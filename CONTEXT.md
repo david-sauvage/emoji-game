@@ -46,10 +46,14 @@ _Avoid_: answer, attempt, try
 A riddle for which the player made a correct guess.
 _Avoid_: found, finished
 
+**Given-up riddle** (_énigme abandonnée_):
+A riddle whose answer the player asked to see, after confirming. Giving up is final: the riddle can no longer be solved.
+_Avoid_: revealed, skipped, failed
+
 **Status** (_statut_):
-The state of a riddle for the player: unsolved or solved. There is no other state; the answer of an unsolved riddle is never shown.
-_Avoid_: revealed, given up
+The state of a riddle for the player: unsolved, solved or given up. There is no other state; the answer of an unsolved riddle is never shown.
+_Avoid_: found, finished, revealed
 
 **Progress** (_progression_):
-The set of riddles the player has solved, kept on their device, summed up by an overall counter and a counter per type.
+The riddles the player has solved or given up, kept on their device. Solved riddles are summed up by an overall counter and a counter per type; given-up riddles by an overall counter only.
 _Avoid_: score, save

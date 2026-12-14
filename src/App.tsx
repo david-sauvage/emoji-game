@@ -2,19 +2,22 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Grid, type Filters } from './Grid';
 import { useLang } from './i18n';
 import { shuffledOrder } from './order';
-import { getSeed, useSolved } from './progress';
+import { getSeed, useProgress } from './progress';
 import { RIDDLE_TYPES, riddles } from './riddles';
 import { RiddleView } from './RiddleView';
 import { gridHref, riddleHref, useRoute } from './route';
 
 export default function App() {
   const { lang, t, toggleLang } = useLang();
-  const { solved, markSolved } = useSolved();
+  const { solved, givenUp, statusOf, markSolved, markGivenUp } = useProgress();
   const route = useRoute();
   const [filters, setFilters] = useState<Filters>({ type: 'all', status: 'all' });
 
   const ordered = useMemo(() => shuffledOrder(riddles, getSeed()), []);
   const solvedCount = riddles.filter((r) => solved.has(r.id)).length;
+  const givenUpCount = riddles.filter((r) => givenUp.has(r.id)).length;
+  const progressText =
+    t.solvedCount(solvedCount, riddles.length) + (givenUpCount > 0 ? ` · ${t.givenUpCount(givenUpCount)}` : '');
 
   // Keep the grid's scroll position when coming back from a riddle.
   // Back on the grid, focus goes to the card of the riddle just left, so keyboard and screen reader users keep their place.
@@ -40,17 +43,17 @@ export default function App() {
     document.title = current ? t.riddlePageTitle(current.id) : t.pageTitle;
   }, [current, t]);
 
-  // Next unsolved riddle after the current one, in grid order, within the selected type.
+  // Next unsolved riddle (neither solved nor given up) after the current one, in grid order, within the selected type.
   const nextId = useMemo(() => {
     if (!current) return null;
     const pool = ordered.filter((r) => filters.type === 'all' || r.type === filters.type);
     const start = pool.findIndex((r) => r.id === current.id);
     for (let i = 1; i <= pool.length; i++) {
       const candidate = pool[(start + i) % pool.length];
-      if (candidate.id !== current.id && !solved.has(candidate.id)) return candidate.id;
+      if (candidate.id !== current.id && statusOf(candidate.id) === 'unsolved') return candidate.id;
     }
     return null;
-  }, [current, ordered, filters.type, solved]);
+  }, [current, ordered, filters.type, statusOf]);
 
   return (
     <div className="app">
@@ -65,12 +68,12 @@ export default function App() {
 
       {route.name === 'grid' ? (
         <main>
-          <section className="progress" aria-label={t.solvedCount(solvedCount, riddles.length)}>
+          <section className="progress" aria-label={progressText}>
             <h1 className="tagline" tabIndex={-1}>
               {t.tagline}
             </h1>
             <div className="progress-line">
-              <strong>{t.solvedCount(solvedCount, riddles.length)}</strong>
+              <strong>{progressText}</strong>
               <span className="by-type">
                 {RIDDLE_TYPES.map((type) => {
                   const ofType = riddles.filter((r) => r.type === type);
@@ -89,7 +92,7 @@ export default function App() {
           </section>
           <Grid
             riddles={ordered}
-            solved={solved}
+            statusOf={statusOf}
             filters={filters}
             onFiltersChange={setFilters}
             onOpen={rememberScroll}
@@ -111,8 +114,9 @@ export default function App() {
         <RiddleView
           key={current.id}
           riddle={current}
-          solved={solved.has(current.id)}
+          status={statusOf(current.id)}
           onSolve={markSolved}
+          onGiveUp={markGivenUp}
           nextId={nextId}
           lang={lang}
           t={t}

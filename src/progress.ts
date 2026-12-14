@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 
 const SOLVED_KEY = 'emoji-game.solved';
+const GIVEN_UP_KEY = 'emoji-game.givenUp';
 const SEED_KEY = 'emoji-game.seed';
 
 function read<T>(key: string, fallback: T): T {
@@ -20,20 +21,40 @@ function write(key: string, value: unknown) {
   }
 }
 
-/** Ids of solved riddles, kept on the device. Unknown ids (removed riddles) are simply ignored by callers. */
-export function useSolved() {
-  const [solved, setSolved] = useState<Set<number>>(() => {
-    const stored = read<unknown[]>(SOLVED_KEY, []);
-    return new Set(stored.filter((id): id is number => typeof id === 'number'));
+export type Status = 'unsolved' | 'solved' | 'givenUp';
+
+function useIdSet(key: string) {
+  const [ids, setIds] = useState<Set<number>>(() => {
+    const stored = read<unknown[]>(key, []);
+    return new Set(Array.isArray(stored) ? stored.filter((id): id is number => typeof id === 'number') : []);
   });
 
-  useEffect(() => write(SOLVED_KEY, [...solved]), [solved]);
+  useEffect(() => write(key, [...ids]), [key, ids]);
 
-  const markSolved = useCallback((id: number) => {
-    setSolved((prev) => (prev.has(id) ? prev : new Set(prev).add(id)));
+  const add = useCallback((id: number) => {
+    setIds((prev) => (prev.has(id) ? prev : new Set(prev).add(id)));
   }, []);
 
-  return { solved, markSolved };
+  return [ids, add] as const;
+}
+
+/**
+ * The player's progress, kept on the device: solved and given-up riddles.
+ * A riddle has one status only, and leaving it is final: no guess can solve a given-up riddle, a solved one cannot be given up.
+ * Unknown ids (removed riddles) are simply ignored by callers.
+ */
+export function useProgress() {
+  const [solved, addSolved] = useIdSet(SOLVED_KEY);
+  const [givenUp, addGivenUp] = useIdSet(GIVEN_UP_KEY);
+
+  const statusOf = useCallback(
+    (id: number): Status => (solved.has(id) ? 'solved' : givenUp.has(id) ? 'givenUp' : 'unsolved'),
+    [solved, givenUp],
+  );
+  const markSolved = useCallback((id: number) => !givenUp.has(id) && addSolved(id), [givenUp, addSolved]);
+  const markGivenUp = useCallback((id: number) => !solved.has(id) && addGivenUp(id), [solved, addGivenUp]);
+
+  return { solved, givenUp, statusOf, markSolved, markGivenUp };
 }
 
 /** A per-player random seed, created once, so the grid keeps the same order between visits. */

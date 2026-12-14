@@ -257,6 +257,11 @@ button {
   background: color-mix(in srgb, var(--good) 7%, var(--surface));
 }
 
+.card.given-up {
+  border: 1px dashed var(--field);
+  background: var(--bg);
+}
+
 .card-title {
   font-size: 0.8rem;
   font-weight: 600;
@@ -379,6 +384,16 @@ button {
   animation: rise 0.4s ease;
 }
 
+.answer.given-up {
+  border-color: var(--field);
+}
+
+.answer-was {
+  margin: 0 0 4px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
 .bravo {
   margin: 0 0 4px;
   font-weight: 700;
@@ -485,19 +500,45 @@ button {
   color: var(--muted);
 }
 
-.skip {
+.side-actions {
   grid-column: 1 / -1;
-  justify-self: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 8px;
   margin-top: 8px;
-  padding: 8px 16px;
-  color: var(--muted);
-  font-weight: 600;
-  text-decoration: none;
-  border-radius: 999px;
 }
 
-.skip:hover,
-.skip:focus-visible {
+.link-button {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.link-button:hover,
+.link-button:focus-visible {
   color: var(--ink);
   background: var(--surface);
+}
+
+.link-button.strong {
+  color: var(--bad);
+}
+
+.confirm {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0 4px;
+  padding-left: 16px;
+  color: var(--ink);
+  font-weight: 600;
 }

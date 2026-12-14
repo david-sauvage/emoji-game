@@ -1,43 +1,64 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { Lang, Messages } from './i18n';
 import { isCorrectGuess } from './matching';
+import type { Status } from './progress';
 import { originalTitle, wikipediaUrl, type Riddle } from './riddles';
 import { gridHref, riddleHref } from './route';
 
 interface Props {
   riddle: Riddle;
-  solved: boolean;
+  status: Status;
   onSolve: (id: number) => void;
+  onGiveUp: (id: number) => void;
   nextId: number | null;
   lang: Lang;
   t: Messages;
 }
 
-export function RiddleView({ riddle, solved, onSolve, nextId, lang, t }: Props) {
+export function RiddleView({ riddle, status, onSolve, onGiveUp, nextId, lang, t }: Props) {
   const [guess, setGuess] = useState('');
   const [wrongCount, setWrongCount] = useState(0);
   const [shaking, setShaking] = useState(false);
-  // Celebrate only when solved during this visit, not when reopening a solved riddle.
-  const [justSolved, setJustSolved] = useState(false);
+  // How the riddle ended during this visit: celebrate or announce only then, not when reopening it.
+  const [endedHere, setEndedHere] = useState<Status | null>(null);
+  const justSolved = endedHere === 'solved';
+  // Giving up is final, so it takes a second click on a button that only appears after the first one.
+  const [confirming, setConfirming] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const answerRef = useRef<HTMLHeadingElement>(null);
+  const giveUpRef = useRef<HTMLButtonElement>(null);
+  const revealRef = useRef<HTMLButtonElement>(null);
+  const done = status !== 'unsolved';
 
   // The link that led here is gone: without a guess field to focus, focus the heading so the page is announced.
   useEffect(() => {
-    if (solved) headingRef.current?.focus();
-    // Only on arrival: solving moves focus to the answer instead.
+    if (done) headingRef.current?.focus();
+    // Only on arrival: solving or giving up moves focus to the answer instead.
   }, []);
 
-  // The guess field disappears once solved: focus the answer, which screen readers then read out.
+  // The guess field disappears once the riddle ends: focus the answer, which screen readers then read out.
   useEffect(() => {
-    if (justSolved) answerRef.current?.focus();
-  }, [justSolved]);
+    if (endedHere) answerRef.current?.focus();
+  }, [endedHere]);
+
+  // The button just clicked gives way to the other one: focus follows, so the keyboard never falls back to the page.
+  const wasConfirming = useRef(confirming);
+  useEffect(() => {
+    if (wasConfirming.current === confirming) return;
+    wasConfirming.current = confirming;
+    (confirming ? revealRef : giveUpRef).current?.focus();
+  }, [confirming]);
+
+  const giveUp = () => {
+    setEndedHere('givenUp');
+    onGiveUp(riddle.id);
+  };
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
     if (!guess.trim()) return;
     if (isCorrectGuess(guess, riddle)) {
-      setJustSolved(true);
+      setEndedHere('solved');
       onSolve(riddle.id);
     } else {
       setWrongCount((n) => n + 1);
@@ -45,9 +66,9 @@ export function RiddleView({ riddle, solved, onSolve, nextId, lang, t }: Props) 
     }
   };
 
-  // Once solved, Enter moves on: to the next unsolved riddle, or back to the grid if none is left.
+  // Once solved or given up, Enter moves on: to the next unsolved riddle, or back to the grid if none is left.
   useEffect(() => {
-    if (!solved) return;
+    if (!done) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Enter' || event.repeat) return;
       // A focused link or button already reacts to Enter on its own.
@@ -57,7 +78,7 @@ export function RiddleView({ riddle, solved, onSolve, nextId, lang, t }: Props) 
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [solved, nextId]);
+  }, [done, nextId]);
 
   const otherTitles = riddle.title.slice(1).filter((title, i, all) => all.indexOf(title) === i);
 
@@ -84,17 +105,20 @@ export function RiddleView({ riddle, solved, onSolve, nextId, lang, t }: Props) 
 
       {/* One status region that stays in the page, so every message is announced, even the same one twice. */}
       <p className="sr-only" role="status">
-        <span key={justSolved ? 'solved' : wrongCount}>{justSolved ? t.right : wrongCount > 0 ? t.wrong : ''}</span>
+        <span key={endedHere ?? wrongCount}>
+          {justSolved ? t.right : endedHere === 'givenUp' ? t.answerWas : wrongCount > 0 ? t.wrong : ''}
+        </span>
       </p>
 
-      {solved ? (
-        <section className={`answer${justSolved ? ' reveal' : ''}`}>
+      {done ? (
+        <section className={`answer${status === 'givenUp' ? ' given-up' : ''}${endedHere ? ' reveal' : ''}`}>
           {justSolved && (
             <p className="bravo">
               <span aria-hidden>🎉 </span>
               {t.right}
             </p>
           )}
+          {status === 'givenUp' && <p className="answer-was">{t.answerWas}</p>}
           <div className="answer-heading">
             <h2 className="answer-title" ref={answerRef} tabIndex={-1}>
               {originalTitle(riddle)}
@@ -122,7 +146,7 @@ export function RiddleView({ riddle, solved, onSolve, nextId, lang, t }: Props) 
                 <span aria-hidden>{"\u00a0"}→</span>
               </a>
             ) : (
-              <p className="all-solved">{t.allSolved}</p>
+              <p className="all-solved">{status === 'solved' ? t.allSolved : t.noneLeft}</p>
             )}
             <a className="button" href={gridHref}>
               {t.back}
@@ -152,13 +176,35 @@ export function RiddleView({ riddle, solved, onSolve, nextId, lang, t }: Props) 
           <p className="feedback">
             {wrongCount > 0 ? t.wrong : ' '}
           </p>
-          {/* Leaves the riddle unsolved: it stays in the grid to come back to later. */}
-          {nextId && (
-            <a className="skip" href={riddleHref(nextId)}>
-              {t.skip}
-              <span aria-hidden>{"\u00a0"}→</span>
-            </a>
-          )}
+          <div className="side-actions">
+            {confirming ? (
+              <span
+                className="confirm"
+                onKeyDown={(event) => {
+                  if (event.key === 'Escape') setConfirming(false);
+                }}
+              >
+                {t.giveUpConfirm}
+                <button className="link-button strong" type="button" ref={revealRef} onClick={giveUp}>
+                  {t.reveal}
+                </button>
+                <button className="link-button" type="button" onClick={() => setConfirming(false)}>
+                  {t.cancel}
+                </button>
+              </span>
+            ) : (
+              <button className="link-button" type="button" ref={giveUpRef} onClick={() => setConfirming(true)}>
+                {t.giveUp}
+              </button>
+            )}
+            {/* Leaves the riddle unsolved: it stays in the grid to come back to later. */}
+            {nextId && (
+              <a className="link-button" href={riddleHref(nextId)}>
+                {t.skip}
+                <span aria-hidden>{"\u00a0"}→</span>
+              </a>
+            )}
+          </div>
         </form>
       )}
     </main>

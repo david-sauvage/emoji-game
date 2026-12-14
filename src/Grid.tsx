@@ -1,26 +1,27 @@
 import type { Messages } from './i18n';
+import type { Status } from './progress';
 import { RIDDLE_TYPES, originalTitle, type Riddle, type RiddleType } from './riddles';
 import { riddleHref } from './route';
 
 export interface Filters {
   type: RiddleType | 'all';
-  status: 'all' | 'unsolved' | 'solved';
+  status: 'all' | Status;
 }
 
 interface Props {
   riddles: Riddle[];
-  solved: Set<number>;
+  statusOf: (id: number) => Status;
   filters: Filters;
   onFiltersChange: (filters: Filters) => void;
   onOpen: () => void;
   t: Messages;
 }
 
-export function Grid({ riddles, solved, filters, onFiltersChange, onOpen, t }: Props) {
+export function Grid({ riddles, statusOf, filters, onFiltersChange, onOpen, t }: Props) {
   const visible = riddles.filter(
     (r) =>
       (filters.type === 'all' || r.type === filters.type) &&
-      (filters.status === 'all' || (filters.status === 'solved') === solved.has(r.id)),
+      (filters.status === 'all' || filters.status === statusOf(r.id)),
   );
 
   const typeOptions: [Filters['type'], string][] = [
@@ -31,6 +32,7 @@ export function Grid({ riddles, solved, filters, onFiltersChange, onOpen, t }: P
     ['all', t.statusAll],
     ['unsolved', t.statusUnsolved],
     ['solved', t.statusSolved],
+    ['givenUp', t.statusGivenUp],
   ];
 
   return (
@@ -58,21 +60,23 @@ export function Grid({ riddles, solved, filters, onFiltersChange, onOpen, t }: P
       ) : (
         <ul className="grid">
           {visible.map((r) => {
-            const isSolved = solved.has(r.id);
+            const status = statusOf(r.id);
+            const cardClass = { unsolved: '', solved: ' solved', givenUp: ' given-up' }[status];
             return (
               <li key={r.id}>
-                <a className={`card${isSolved ? ' solved' : ''}`} href={riddleHref(r.id)} onClick={onOpen}>
+                <a className={`card${cardClass}`} href={riddleHref(r.id)} onClick={onOpen}>
                   <span className="card-emojis">{r.emojis}</span>
                   <span className="card-footer">
                     <span className={`type type-${r.type}`}>{t.types[r.type]}</span>
-                    {isSolved && (
+                    {status === 'solved' && (
                       <span className="card-check">
                         <span aria-hidden>✅</span>
                         <span className="sr-only">{t.solvedMark}</span>
                       </span>
                     )}
+                    {status === 'givenUp' && <span className="sr-only">{t.givenUpMark}</span>}
                   </span>
-                  {isSolved && <span className="card-title">{originalTitle(r)}</span>}
+                  {status !== 'unsolved' && <span className="card-title">{originalTitle(r)}</span>}
                 </a>
               </li>
             );

@@ -8,7 +8,7 @@ Web game (React + Vite, no backend), deployed to GitHub Pages on every push to `
 
 ## The answer stays secret
 
-A riddle's answer appears only once the riddle is solved: never before in the URL, the tab title, the DOM, an `aria-label`, a tooltip or the page metadata. That is why riddles have numbers rather than slugs.
+A riddle's answer appears only once the riddle is solved or given up: never before in the URL, the tab title, the DOM, an `aria-label`, a tooltip or the page metadata. That is why riddles have numbers rather than slugs.
 
 ## Riddle data (`src/data/riddles.json`)
 
