@@ -67,7 +67,7 @@ export function Grid({ riddles, statusOf, filters, onFiltersChange, onOpen, t }:
                 <a className={`card${cardClass}`} href={riddleHref(r.id)} onClick={onOpen}>
                   <span className="card-emojis">{r.emojis}</span>
                   <span className="card-footer">
-                    <span className={`type type-${r.type}`}>{t.types[r.type]}</span>
+                    <span className={`type type-${r.type}`}>{r.saga ? t.saga : t.types[r.type]}</span>
                     {status === 'solved' && (
                       <span className="card-check">
                         <span aria-hidden>✅</span>

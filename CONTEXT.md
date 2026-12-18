@@ -17,7 +17,7 @@ The fixed number of a riddle, assigned once and never reused; it does not depend
 _Avoid_: index, slug
 
 **Accepted answers** (_réponses acceptées_):
-The set of titles that solve a riddle (original title, translations, common variants).
+The set of titles that solve a riddle (original title, translations, common variants), plus the short forms and spellings that solve it without ever being displayed ("Blanche-Neige" for "Blanche-Neige et les sept nains").
 _Avoid_: titles, aliases, solutions
 
 **Original title** (_titre original_):
@@ -25,7 +25,7 @@ The first accepted answer; the title under which the work was first released.
 _Avoid_: main title, English title
 
 **Type** (_type_):
-The category of the work: Movie, TV show or Video game. Always visible to the player.
+The category of the work: Movie, TV show or Video game. Always visible to the player. A movie riddle whose answer is a whole saga rather than one film is shown as a "Movie saga" (_saga cinéma_), but still counts as a movie.
 _Avoid_: category, genre
 
 **Author** (_auteur_):

@@ -7,7 +7,8 @@
   --field: #8e87ab; /* borders of form fields: at least 3:1 against the surface */
   --accent: #6d4aff;
   --accent-ink: #ffffff;
-  /* Text colors below reach at least 4.5:1 on the background and surface (WCAG AA). */
+  /* Text colors below reach at least 4.5:1 on the background and surface (WCAG AA).
+     The type colors are badge backgrounds: at least 4.5:1 under --accent-ink. */
   --good: #18794e;
   --bad: #c2253f;
   --movie: #c2410c;
@@ -272,15 +273,18 @@ button {
 }
 
 .type {
-  font-size: 0.7rem;
+  padding: 3px 9px;
+  border-radius: 999px;
+  color: var(--accent-ink);
+  font-size: 0.75rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  line-height: 1.3;
+  white-space: nowrap;
 }
 
-.type-Movie { color: var(--movie); }
-.type-TvShow { color: var(--tvshow); }
-.type-Game { color: var(--game); }
+.type-Movie { background: var(--movie); }
+.type-TvShow { background: var(--tvshow); }
+.type-Game { background: var(--game); }
 
 /* Riddle */
 
@@ -308,11 +312,17 @@ button {
   padding-top: 8px;
 }
 
+/* Right above the emojis and large enough to be read with them: the type is part of the riddle. */
+.riddle-meta .type {
+  padding: 6px 18px;
+  font-size: 1.125rem;
+}
+
 .riddle-emojis {
   font-family: var(--emoji-font);
   font-size: clamp(2.5rem, 12vw, 4rem);
   line-height: 1.25;
-  margin: 24px 0 28px;
+  margin: 16px 0 28px;
   word-break: break-all;
 }
 

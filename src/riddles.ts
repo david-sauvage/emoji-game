@@ -8,9 +8,13 @@ export interface Riddle {
   id: number;
   /** Accepted answers; the first one is the original title. */
   title: string[];
+  /** Short forms and spellings that also solve the riddle, but are never displayed (e.g. "Blanche-Neige"). */
+  alsoAccepted?: string[];
   emojis: string;
   author: string;
   type: RiddleType;
+  /** Movies only: the answer is a whole saga (e.g. "Harry Potter"), not one of its films. It still counts as a movie. */
+  saga?: true;
   /** Wikidata item of the work (e.g. "Q13417189"), used to link to its Wikipedia article in any language. */
   wikidata: string;
   /** Hint: year the work came out (a TV show's first season, a franchise's first work). */

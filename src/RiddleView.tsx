@@ -58,7 +58,7 @@ export function RiddleView({ riddle, status, onSolve, onGiveUp, hintsSeen, onHin
   const hints = hintsOf(riddle);
   const shownHints = hints.slice(0, hintsSeen);
   const hintText = (hint: Hint) =>
-    hint.kind === 'year' ? t.hintYear(riddle.type, hint.year) : t.hintDirectors(hint.names);
+    hint.kind === 'year' ? t.hintYear(riddle, hint.year) : t.hintDirectors(riddle, hint.names);
 
   // Back to the guess field: the hint is read out by the status region, and the player can try again right away.
   const showHint = () => {
@@ -114,7 +114,7 @@ export function RiddleView({ riddle, status, onSolve, onGiveUp, hintsSeen, onHin
 
       <div className="riddle-meta">
         <span id="riddle-type" className={`type type-${riddle.type}`}>
-          {t.types[riddle.type]}
+          {riddle.saga ? t.saga : t.types[riddle.type]}
         </span>
       </div>
 

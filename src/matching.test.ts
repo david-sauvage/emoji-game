@@ -75,4 +75,18 @@ describe('isCorrectGuess', () => {
     expect(isCorrectGuess('Le seigneur des anneaux', riddle('The Lord of the Rings'))).toBe(true);
     expect(isCorrectGuess('retour vers le futur', riddle('Back to the Future'))).toBe(true);
   });
+
+  it('accepts the short form of a long title', () => {
+    const snowWhite = riddle('Snow White and the Seven Dwarfs');
+    expect(isCorrectGuess('blanche neige', snowWhite)).toBe(true);
+    expect(isCorrectGuess('Blanche-Nege', snowWhite)).toBe(true);
+    expect(isCorrectGuess('snow white', snowWhite)).toBe(true);
+    expect(isCorrectGuess('blanche', snowWhite)).toBe(false);
+    expect(isCorrectGuess('les sept nains', snowWhite)).toBe(false);
+  });
+
+  it('accepts numbers written as digits', () => {
+    expect(isCorrectGuess("Ocean's 11", riddle("Ocean's Eleven"))).toBe(true);
+    expect(isCorrectGuess('le 5eme element', riddle('The Fifth Element'))).toBe(true);
+  });
 });

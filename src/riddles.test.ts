@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { isCorrectGuess, normalize } from './matching';
 import { RIDDLE_TYPES, riddles } from './riddles';
 
 describe('riddles data', () => {
@@ -19,6 +20,17 @@ describe('riddles data', () => {
     }
   });
 
+  it('gives short forms that are not titles already, and solve no other riddle', () => {
+    for (const r of riddles) {
+      for (const form of r.alsoAccepted ?? []) {
+        expect(normalize(form), String(r.id)).not.toBe('');
+        expect(r.title.map(normalize), `${r.id}: ${form}`).not.toContain(normalize(form));
+        const solved = riddles.filter((other) => isCorrectGuess(form, other)).map((other) => other.id);
+        expect(solved, form).toEqual([r.id]);
+      }
+    }
+  });
+
   it('links every riddle to its own Wikidata item', () => {
     for (const r of riddles) expect(r.wikidata, String(r.id)).toMatch(/^Q[1-9]\d*$/);
     const items = riddles.map((r) => r.wikidata);
@@ -36,6 +48,12 @@ describe('riddles data', () => {
       } else {
         expect(r.directors, String(r.id)).toBeUndefined();
       }
+    }
+  });
+
+  it('marks only movies as sagas', () => {
+    for (const r of riddles) {
+      if ('saga' in r) expect([r.type, r.saga], String(r.id)).toEqual(['Movie', true]);
     }
   });
 

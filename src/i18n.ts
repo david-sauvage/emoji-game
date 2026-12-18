@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { RiddleType } from './riddles';
+import type { Riddle, RiddleType } from './riddles';
 
 export type Lang = 'fr' | 'en';
 
@@ -20,6 +20,7 @@ const fr = {
   solvedCount: (n: number, total: number) => `${n} / ${total} résolues`,
   givenUpCount: (n: number) => (n > 1 ? `${n} abandonnées` : `${n} abandonnée`),
   types: { Movie: 'Film', TvShow: 'Série TV', Game: 'Jeu vidéo' } as Record<RiddleType, string>,
+  saga: 'Saga cinéma',
   typesPlural: { Movie: 'Films', TvShow: 'Séries', Game: 'Jeux' } as Record<RiddleType, string>,
   allTypes: 'Tout',
   statusAll: 'Toutes',
@@ -38,8 +39,9 @@ const fr = {
   reveal: 'Révéler',
   cancel: 'Annuler',
   hint: 'Indice',
-  hintYear: (type: RiddleType, year: number) => (type === 'TvShow' ? `Débute en ${year}` : `Sorti en ${year}`),
-  hintDirectors: (names: string[]) => `Réalisé par ${new Intl.ListFormat('fr', { type: 'conjunction' }).format(names)}`,
+  hintYear: ({ type, saga }: Riddle, year: number) => (type === 'TvShow' || saga ? `Débute en ${year}` : `Sorti en ${year}`),
+  hintDirectors: ({ saga }: Riddle, names: string[]) =>
+    `${saga ? 'Premier film réalisé' : 'Réalisé'} par ${new Intl.ListFormat('fr', { type: 'conjunction' }).format(names)}`,
   alsoKnownAs: 'Aussi connu sous',
   wikipedia: 'Voir sur Wikipédia',
   next: 'Suivante',
@@ -66,6 +68,7 @@ const en: typeof fr = {
   solvedCount: (n, total) => `${n} / ${total} solved`,
   givenUpCount: (n) => `${n} given up`,
   types: { Movie: 'Movie', TvShow: 'TV show', Game: 'Video game' },
+  saga: 'Movie saga',
   typesPlural: { Movie: 'Movies', TvShow: 'TV shows', Game: 'Games' },
   allTypes: 'All',
   statusAll: 'All',
@@ -84,8 +87,9 @@ const en: typeof fr = {
   reveal: 'Reveal',
   cancel: 'Cancel',
   hint: 'Hint',
-  hintYear: (type, year) => (type === 'TvShow' ? `Started in ${year}` : `Released in ${year}`),
-  hintDirectors: (names) => `Directed by ${new Intl.ListFormat('en', { type: 'conjunction' }).format(names)}`,
+  hintYear: ({ type, saga }, year) => (type === 'TvShow' || saga ? `Started in ${year}` : `Released in ${year}`),
+  hintDirectors: ({ saga }, names) =>
+    `${saga ? 'First film directed' : 'Directed'} by ${new Intl.ListFormat('en', { type: 'conjunction' }).format(names)}`,
   alsoKnownAs: 'Also known as',
   wikipedia: 'View on Wikipedia',
   next: 'Next',

@@ -50,7 +50,7 @@ export function matchesTitle(guess: string, title: string): boolean {
   return typoDistance(g, t) <= allowedTypos(t.length);
 }
 
-/** A guess is correct if it matches any accepted answer of the riddle. */
+/** A guess is correct if it matches any accepted answer of the riddle, short forms included. */
 export function isCorrectGuess(guess: string, riddle: Riddle): boolean {
-  return riddle.title.some((title) => matchesTitle(guess, title));
+  return [...riddle.title, ...(riddle.alsoAccepted ?? [])].some((title) => matchesTitle(guess, title));
 }
