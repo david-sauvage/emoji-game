@@ -1563,7 +1563,6 @@
   {
     "id": 159,
     "title": ["The Legend of Zelda: Link's Awakening", "Link's Awakening"],
-    "alsoAccepted": ["Link's Awakening"],
     "emojis": "🏝️🥚🐟⚔️",
     "author": "David",
     "type": "Game",
@@ -1854,5 +1853,156 @@
     "wikidata": "Q379873",
     "year": 1988,
     "directors": ["Robert Zemeckis"]
+  },
+  {
+    "id": 189,
+    "title": ["Inception"],
+    "emojis": "😴🌀🏙️",
+    "author": "David",
+    "type": "Movie",
+    "wikidata": "Q25188",
+    "year": 2010,
+    "directors": ["Christopher Nolan"]
+  },
+  {
+    "id": 190,
+    "title": ["Cast Away", "Seul au monde"],
+    "emojis": "✈️🏝️🏐",
+    "author": "David",
+    "type": "Movie",
+    "wikidata": "Q213411",
+    "year": 2000,
+    "directors": ["Robert Zemeckis"]
+  },
+  {
+    "id": 191,
+    "title": ["The Devil Wears Prada", "Le Diable s'habille en Prada"],
+    "emojis": "😈👠👜",
+    "author": "David",
+    "type": "Movie",
+    "wikidata": "Q223316",
+    "year": 2006,
+    "directors": ["David Frankel"]
+  },
+  {
+    "id": 192,
+    "title": ["Twilight"],
+    "alsoAccepted": ["The Twilight Saga", "La saga Twilight"],
+    "emojis": "🧛‍♂️❤️🐺",
+    "author": "David",
+    "type": "Movie",
+    "saga": true,
+    "wikidata": "Q652599",
+    "year": 2008,
+    "directors": ["Catherine Hardwicke"]
+  },
+  {
+    "id": 193,
+    "title": ["Finding Nemo", "Le Monde de Nemo"],
+    "alsoAccepted": ["Nemo"],
+    "emojis": "🐠🔍🌊",
+    "author": "David",
+    "type": "Movie",
+    "wikidata": "Q132863",
+    "year": 2003,
+    "directors": ["Andrew Stanton"]
+  },
+  {
+    "id": 194,
+    "title": ["Intouchables", "The Intouchables", "Untouchable"],
+    "emojis": "🧑‍🦽🤝🪂",
+    "author": "David",
+    "type": "Movie",
+    "wikidata": "Q595",
+    "year": 2011,
+    "directors": ["Olivier Nakache", "Éric Toledano"]
+  },
+  {
+    "id": 195,
+    "title": ["Le Dîner de cons", "The Dinner Game"],
+    "emojis": "🍽️🤪🗼",
+    "author": "David",
+    "type": "Movie",
+    "wikidata": "Q655315",
+    "year": 1998,
+    "directors": ["Francis Veber"]
+  },
+  {
+    "id": 196,
+    "title": ["Léon", "Léon: The Professional", "The Professional"],
+    "emojis": "🥛🪴🔫",
+    "author": "David",
+    "type": "Movie",
+    "wikidata": "Q484675",
+    "year": 1994,
+    "directors": ["Luc Besson"]
+  },
+  {
+    "id": 197,
+    "title": ["Chernobyl", "Tchernobyl"],
+    "emojis": "☢️🏭🚒",
+    "author": "David",
+    "type": "TvShow",
+    "wikidata": "Q48741246",
+    "year": 2019
+  },
+  {
+    "id": 198,
+    "title": ["The Handmaid's Tale", "La Servante écarlate"],
+    "emojis": "🔴👩🤰📖",
+    "author": "David",
+    "type": "TvShow",
+    "wikidata": "Q25207350",
+    "year": 2017
+  },
+  {
+    "id": 199,
+    "title": ["Naruto"],
+    "emojis": "🦊🍥🥷",
+    "author": "David",
+    "type": "TvShow",
+    "wikidata": "Q25929253",
+    "year": 2002
+  },
+  {
+    "id": 200,
+    "title": ["Oppenheimer"],
+    "emojis": "💣⚛️",
+    "author": "David",
+    "type": "Movie",
+    "wikidata": "Q108839994",
+    "year": 2023,
+    "directors": ["Christopher Nolan"]
+  },
+  {
+    "id": 201,
+    "title": ["The Odyssey", "L'Odyssée"],
+    "emojis": "🐎⚔️⛵🐷🏹",
+    "author": "David",
+    "type": "Movie",
+    "wikidata": "Q131547207",
+    "year": 2026,
+    "directors": ["Christopher Nolan"]
+  },
+  {
+    "id": 202,
+    "title": ["Avengers"],
+    "emojis": "🕷️🛡️🔨🔅",
+    "author": "David",
+    "type": "Movie",
+    "saga": true,
+    "wikidata": "Q20021634",
+    "year": 2012,
+    "directors": ["Joss Whedon"]
+  },
+  {
+    "id": 203,
+    "title": ["Jurassic Park"],
+    "emojis": "🦖🎢",
+    "author": "David",
+    "type": "Movie",
+    "wikidata": "Q167726",
+    "year": 1993,
+    "directors": ["Steven Spielberg"]
   }
 ]
