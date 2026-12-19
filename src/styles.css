@@ -14,7 +14,6 @@
   --movie: #c2410c;
   --tvshow: #1864ab;
   --game: #237032;
-  --radius: 16px;
   --emoji-font: 'Twemoji Country Flags', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
   color-scheme: light dark;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -123,54 +122,45 @@ button {
   border-color: var(--field);
 }
 
-/* Progress */
-
 .tagline {
-  margin: 0 0 12px;
+  margin: 0 0 20px;
   color: var(--muted);
   font-size: 1rem;
   font-weight: normal;
 }
 
+/* Below the featured riddle: progress, filter and grid */
+
+.choose {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin: 36px 0 16px;
+}
+
+.choose h2 {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
 .progress-line {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 4px 16px;
-}
-
-.by-type {
-  display: flex;
-  gap: 12px;
+  gap: 2px 14px;
+  margin: 0;
   color: var(--muted);
   font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
 }
 
-.bar {
-  height: 8px;
-  margin: 8px 0 20px;
-  border-radius: 999px;
-  background: var(--line);
-  overflow: hidden;
-}
-
-.bar-fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--accent), #c04dff);
-  border-radius: inherit;
-  transition: width 0.4s ease;
+.progress-line strong {
+  color: var(--ink);
 }
 
 /* Filters */
-
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 12px;
-  margin-bottom: 16px;
-}
 
 .segmented {
   display: inline-flex;
@@ -210,40 +200,40 @@ button {
 
 /* Grid */
 
+/* The color of a riddle's type. */
+.kind-Movie { --kind: var(--movie); }
+.kind-TvShow { --kind: var(--tvshow); }
+.kind-Game { --kind: var(--game); }
+
 .grid {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 8px;
 }
 
 .card {
   height: 100%;
-  min-height: 128px;
+  min-height: 96px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 14px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 6px;
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border: 2px solid transparent;
+  border-radius: 14px;
   text-decoration: none;
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
   -webkit-tap-highlight-color: transparent;
-}
-
-.card:focus-visible {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgb(60 30 160 / 0.12);
 }
 
 /* Not on touch screens, where the hover state would stick after a tap. */
 @media (hover: hover) {
   .card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgb(60 30 160 / 0.12);
+    border-color: var(--field);
   }
 }
 
@@ -251,104 +241,105 @@ button {
   transform: scale(0.98);
 }
 
-.card-emojis {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* The featured riddle's place in the grid. */
+.card[aria-current='true'] {
+  border-color: var(--kind);
+}
+
+.card-emojis,
+.riddle-emojis {
   text-align: center;
   font-family: var(--emoji-font);
-  font-size: 1.6rem;
-  line-height: 1.3;
   line-break: anywhere; /* some emojis (♠️♦️) do not wrap otherwise */
   text-wrap: balance; /* no lone emoji on the last line */
 }
 
-/* Black emojis (💣🖤♠️) would melt into a dark card: a thin light edge keeps their outline readable. */
+.card-emojis {
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+.card-type {
+  color: var(--kind);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Black emojis (💣🖤♠️) would melt into a dark ground: a thin light edge keeps their outline readable. */
 @media (prefers-color-scheme: dark) {
-  .card-emojis {
+  .card-emojis,
+  .riddle-emojis {
     filter: drop-shadow(0 0 1px rgb(255 255 255 / 0.55));
   }
 }
 
-.card-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+/* Solved and given-up riddles */
+
+.done-list {
+  margin-top: 20px;
 }
 
-.card.solved {
-  border-color: color-mix(in srgb, var(--good) 45%, var(--line));
-  background: color-mix(in srgb, var(--good) 7%, var(--surface));
+.done-list + .done-list {
+  margin-top: 4px;
 }
 
-.card.given-up {
-  border: 1px dashed var(--field);
-  background: var(--bg);
-}
-
-.card-title {
-  font-size: 0.8rem;
+.done-list summary {
+  width: fit-content;
+  padding: 10px 0;
   font-weight: 600;
-  line-height: 1.3;
-  color: var(--muted);
-  text-align: center;
-  text-wrap: balance;
-  overflow-wrap: anywhere;
+  cursor: pointer;
 }
 
-.type {
-  padding: 3px 9px;
-  border-radius: 999px;
-  color: var(--accent-ink);
-  font-size: 0.75rem;
-  font-weight: 700;
-  line-height: 1.3;
-  white-space: nowrap;
+.done-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  columns: 240px;
+  column-gap: 24px;
 }
 
-.type-Movie { background: var(--movie); }
-.type-TvShow { background: var(--tvshow); }
-.type-Game { background: var(--game); }
-
-/* Riddle */
-
-.riddle {
-  max-width: 560px;
-  margin: 0 auto;
-  text-align: center;
+.done-list li {
+  break-inside: avoid;
 }
 
-.back {
-  display: inline-block;
-  margin-bottom: 16px;
-  color: var(--muted);
+.done-list a {
+  display: block;
+  padding: 6px 0;
+  font-size: 0.9375rem;
   text-decoration: none;
-  font-size: 0.95rem;
-  float: left;
 }
 
-.riddle-meta {
-  clear: both;
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  align-items: baseline;
-  padding-top: 8px;
+.done-list a:hover .done-title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-/* Right above the emojis and large enough to be read with them: the type is part of the riddle. */
-.riddle-meta .type {
-  padding: 6px 18px;
+.done-list .card-emojis {
+  margin-right: 8px;
   font-size: 1.125rem;
 }
 
+/* Featured riddle: the type gives the panel its color. */
+
+.featured {
+  scroll-margin-top: 12px;
+  padding: clamp(20px, 4vw, 40px) 20px 20px;
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--kind, var(--accent)) 13%, var(--surface));
+  text-align: center;
+}
+
+.riddle-type {
+  margin: 0;
+  color: color-mix(in srgb, var(--kind) 80%, var(--ink));
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
 .riddle-emojis {
-  font-family: var(--emoji-font);
-  font-size: clamp(2.5rem, 12vw, 4rem);
-  line-height: 1.25;
-  margin: 16px 0 28px;
-  word-break: break-all;
+  margin: 12px 0 24px;
+  font-size: clamp(3rem, 11vw, 5.5rem);
+  line-height: 1.2;
 }
 
 .riddle-emojis.pop {
@@ -357,7 +348,7 @@ button {
 
 .hints {
   list-style: none;
-  margin: -12px 0 20px;
+  margin: -8px 0 20px;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
@@ -378,17 +369,25 @@ button {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 8px;
+  max-width: 520px;
+  margin: 0 auto;
 }
 
 .guess input {
   min-width: 0;
+  font-family: inherit;
   font-size: 16px; /* 16px stops iOS from zooming on focus */
   padding: 14px 16px;
   border-radius: 12px;
-  border: 2px solid var(--field);
+  border: 2px solid color-mix(in srgb, var(--field) 75%, var(--ink)); /* at least 3:1 against the tinted panel too */
   background: var(--surface);
   color: var(--ink);
   outline: none; /* the accent border below marks focus */
+}
+
+.guess input::placeholder {
+  color: var(--muted);
+  opacity: 1;
 }
 
 .guess input:focus {
@@ -427,19 +426,8 @@ button {
   color: var(--accent-ink);
 }
 
-.answer {
-  padding: 20px;
-  border-radius: var(--radius);
-  background: var(--surface);
-  border: 1px solid color-mix(in srgb, var(--good) 45%, var(--line));
-}
-
 .answer.reveal {
   animation: rise 0.4s ease;
-}
-
-.answer.given-up {
-  border-color: var(--field);
 }
 
 .answer-was {
@@ -451,7 +439,7 @@ button {
 .bravo {
   margin: 0 0 4px;
   font-weight: 700;
-  color: var(--good);
+  color: color-mix(in srgb, var(--good) 85%, var(--ink)); /* the panel is tinted: --good alone falls below 4.5:1 */
 }
 
 .answer-heading {
@@ -485,8 +473,9 @@ button {
 
 .answer-title {
   margin: 0;
-  font-size: 1.6rem;
+  font-size: 1.75rem;
   line-height: 1.2;
+  text-wrap: balance;
 }
 
 .answer-aka {
@@ -538,8 +527,7 @@ button {
     font-size: 1.1rem;
   }
   .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .segmented {
     width: 100%;
@@ -547,13 +535,6 @@ button {
   .segmented button {
     flex: 1 1 auto;
     padding-inline: 4px;
-  }
-  .card {
-    padding: 12px;
-    min-height: 116px;
-  }
-  .card-emojis {
-    font-size: 1.4rem;
   }
 }
 
@@ -579,7 +560,7 @@ button {
   justify-content: center;
   align-items: center;
   gap: 4px 8px;
-  margin-top: 8px;
+  margin-top: 4px;
 }
 
 .link-button {
@@ -587,7 +568,7 @@ button {
   border: 0;
   border-radius: 999px;
   background: none;
-  color: var(--muted);
+  color: var(--ink);
   font: inherit;
   font-weight: 600;
   text-decoration: none;
@@ -596,7 +577,6 @@ button {
 
 .link-button:hover,
 .link-button:focus-visible {
-  color: var(--ink);
   background: var(--surface);
 }
 

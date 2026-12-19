@@ -1,65 +1,63 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Grid, type Filters } from './Grid';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Grid, type TypeFilter } from './Grid';
 import { useLang } from './i18n';
 import { shuffledOrder } from './order';
 import { getSeed, useHintsSeen, useProgress } from './progress';
-import { RIDDLE_TYPES, riddles } from './riddles';
+import { riddles } from './riddles';
 import { RiddleView } from './RiddleView';
-import { gridHref, riddleHref, useRoute } from './route';
+import { homeHref, useRoute } from './route';
 
 export default function App() {
   const { lang, t, toggleLang } = useLang();
-  const { solved, givenUp, statusOf, markSolved, markGivenUp } = useProgress();
+  const { statusOf, markSolved, markGivenUp } = useProgress();
   const { hintsSeen, showHint } = useHintsSeen();
   const route = useRoute();
-  const [filters, setFilters] = useState<Filters>({ type: 'all', status: 'all' });
+  const [type, setType] = useState<TypeFilter>('all');
 
   const ordered = useMemo(() => shuffledOrder(riddles, getSeed()), []);
-  const solvedCount = riddles.filter((r) => solved.has(r.id)).length;
-  const givenUpCount = riddles.filter((r) => givenUp.has(r.id)).length;
-  const progressText =
-    t.solvedCount(solvedCount, riddles.length) + (givenUpCount > 0 ? ` · ${t.givenUpCount(givenUpCount)}` : '');
+  const allDone = ordered.every((r) => statusOf(r.id) !== 'unsolved');
 
-  // Keep the grid's scroll position when coming back from a riddle.
-  // Back on the grid, focus goes to the card of the riddle just left, so keyboard and screen reader users keep their place.
-  const gridScroll = useRef(0);
-  const lastRoute = useRef<typeof route>(route);
-  useLayoutEffect(() => {
-    const previous = lastRoute.current;
-    if (route.name === 'grid' && previous.name === 'riddle') {
-      window.scrollTo(0, gridScroll.current);
-      const card = document.querySelector<HTMLElement>(`.grid a[href="${riddleHref(previous.id)}"]`);
-      (card ?? document.querySelector<HTMLElement>('main h1'))?.focus({ preventScroll: true });
-    }
-    if (route.name === 'riddle') window.scrollTo(0, 0);
-    lastRoute.current = route;
+  // Without a riddle in the URL, feature the first unsolved one, of the selected type if possible.
+  // Picked on arrival only: solving it must show its answer, not replace it with the next one.
+  const picked = useMemo(() => {
+    const unsolved = ordered.filter((r) => statusOf(r.id) === 'unsolved');
+    return unsolved.find((r) => type === 'all' || r.type === type) ?? unsolved[0];
   }, [route]);
-  const rememberScroll = () => {
-    gridScroll.current = window.scrollY;
-  };
+  const featured = route.name === 'riddle' ? riddles.find((r) => r.id === route.id) : picked;
 
-  const current = route.name === 'riddle' ? riddles.find((r) => r.id === route.id) : undefined;
+  // Bring the featured riddle into view and put the player where they can act: the guess field, or the heading
+  // of a riddle already solved or given up. The page only scrolls if the top of the panel is out of sight.
+  const panelRef = useRef<HTMLElement>(null);
+  const showFeatured = () => {
+    const panel = panelRef.current;
+    if (!panel) return;
+    if (panel.getBoundingClientRect().top < 0) panel.scrollIntoView();
+    const target = panel.querySelector<HTMLElement>('input') ?? panel.querySelector<HTMLElement>('[tabindex="-1"]');
+    target?.focus({ preventScroll: true });
+  };
+  const firstRoute = useRef(route);
+  useEffect(() => {
+    // Opening the home page leaves focus alone, so a phone's keyboard does not cover it.
+    if (route === firstRoute.current && route.name === 'home') return;
+    showFeatured();
+  }, [route]);
 
   useEffect(() => {
-    document.title = current ? t.riddlePageTitle(current.id) : t.pageTitle;
-  }, [current, t]);
+    document.title = route.name === 'riddle' && featured ? t.riddlePageTitle(featured.id) : t.pageTitle;
+  }, [route, featured, t]);
 
-  // Next unsolved riddle (neither solved nor given up) after the current one, in grid order, within the selected type.
+  // Next unsolved riddle (neither solved nor given up) after the featured one, in grid order, within the selected type.
   const nextId = useMemo(() => {
-    if (!current) return null;
-    const pool = ordered.filter((r) => filters.type === 'all' || r.type === filters.type);
-    const start = pool.findIndex((r) => r.id === current.id);
-    for (let i = 1; i <= pool.length; i++) {
-      const candidate = pool[(start + i) % pool.length];
-      if (candidate.id !== current.id && statusOf(candidate.id) === 'unsolved') return candidate.id;
-    }
-    return null;
-  }, [current, ordered, filters.type, statusOf]);
+    if (!featured) return null;
+    const start = ordered.findIndex((r) => r.id === featured.id);
+    const after = [...ordered.slice(start + 1), ...ordered.slice(0, start)];
+    return after.find((r) => (type === 'all' || r.type === type) && statusOf(r.id) === 'unsolved')?.id ?? null;
+  }, [featured, ordered, type, statusOf]);
 
   return (
     <div className="app">
       <header className="header">
-        <a className="brand" href={gridHref}>
+        <a className="brand" href={homeHref}>
           <span aria-hidden>🎬🎮📺</span> {t.appTitle}
         </a>
         <button className="lang" type="button" lang={lang === 'fr' ? 'en' : 'fr'} onClick={toggleLang}>
@@ -67,71 +65,66 @@ export default function App() {
         </button>
       </header>
 
-      {route.name === 'grid' ? (
-        <main>
-          <section className="progress" aria-label={progressText}>
-            <h1 className="tagline" tabIndex={-1}>
-              {t.tagline}
-            </h1>
-            <div className="progress-line">
-              <strong>{progressText}</strong>
-              <span className="by-type">
-                {RIDDLE_TYPES.map((type) => {
-                  const ofType = riddles.filter((r) => r.type === type);
-                  const done = ofType.filter((r) => solved.has(r.id)).length;
-                  return (
-                    <span key={type}>
-                      {t.typesPlural[type]} {done}/{ofType.length}
-                    </span>
-                  );
-                })}
-              </span>
-            </div>
-            <div className="bar" aria-hidden>
-              <div className="bar-fill" style={{ width: `${(solvedCount / riddles.length) * 100}%` }} />
-            </div>
-          </section>
-          <Grid
-            riddles={ordered}
-            statusOf={statusOf}
-            filters={filters}
-            onFiltersChange={setFilters}
-            onOpen={rememberScroll}
-            t={t}
-          />
-          <footer className="credits">
-            {t.flagCredits}{' '}
-            <a href="https://github.com/jdecked/twemoji" target="_blank" rel="noreferrer">
-              Twemoji
-            </a>{' '}
-            (
-            <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
-              CC BY 4.0
-            </a>
-            )
-          </footer>
-        </main>
-      ) : current ? (
-        <RiddleView
-          key={current.id}
-          riddle={current}
-          status={statusOf(current.id)}
-          onSolve={markSolved}
-          onGiveUp={markGivenUp}
-          hintsSeen={hintsSeen(current.id)}
-          onHint={showHint}
-          nextId={nextId}
-          lang={lang}
+      <main>
+        <h1 className="tagline">{t.tagline}</h1>
+
+        <section
+          className={`featured${featured ? ` kind-${featured.type}` : ''}`}
+          aria-labelledby={featured ? 'riddle-heading' : undefined}
+          ref={panelRef}
+        >
+          {featured ? (
+            <RiddleView
+              key={featured.id}
+              riddle={featured}
+              status={statusOf(featured.id)}
+              onSolve={markSolved}
+              onGiveUp={markGivenUp}
+              hintsSeen={hintsSeen(featured.id)}
+              onHint={showHint}
+              nextId={nextId}
+              allDone={allDone}
+              lang={lang}
+              t={t}
+            />
+          ) : route.name === 'riddle' ? (
+            <>
+              <p tabIndex={-1}>{t.notFound}</p>
+              <a className="button primary" href={homeHref}>
+                {t.anotherRiddle}
+                <span aria-hidden>{'\u00a0'}→</span>
+              </a>
+            </>
+          ) : (
+            <p tabIndex={-1}>{t.noneLeft}</p>
+          )}
+        </section>
+
+        <Grid
+          riddles={ordered}
+          statusOf={statusOf}
+          type={type}
+          onTypeChange={setType}
+          featuredId={featured?.id ?? null}
+          // Picking the riddle already in the URL changes no route: show it all the same.
+          onPick={(id) => {
+            if (route.name === 'riddle' && route.id === id) showFeatured();
+          }}
           t={t}
         />
-      ) : (
-        <main className="riddle">
-          <p>{t.notFound}</p>
-          <a className="button" href={gridHref}>
-            {t.back}
+
+        <footer className="credits">
+          {t.flagCredits}{' '}
+          <a href="https://github.com/jdecked/twemoji" target="_blank" rel="noreferrer">
+            Twemoji
+          </a>{' '}
+          (
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
+            CC BY 4.0
           </a>
-        </main>
-      )}
+          )
+        </footer>
+      </main>
     </div>
   );
 }

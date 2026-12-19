@@ -3,7 +3,7 @@ import type { Lang, Messages } from './i18n';
 import { isCorrectGuess } from './matching';
 import type { Status } from './progress';
 import { hintsOf, originalTitle, wikipediaUrl, type Hint, type Riddle } from './riddles';
-import { gridHref, riddleHref } from './route';
+import { homeHref, riddleHref } from './route';
 
 interface Props {
   riddle: Riddle;
@@ -12,12 +12,15 @@ interface Props {
   onGiveUp: (id: number) => void;
   hintsSeen: number;
   onHint: (id: number) => void;
+  /** Next unsolved riddle within the selected type, if any is left. */
   nextId: number | null;
+  /** Whether every riddle, whatever its type, is solved or given up. */
+  allDone: boolean;
   lang: Lang;
   t: Messages;
 }
 
-export function RiddleView({ riddle, status, onSolve, onGiveUp, hintsSeen, onHint, nextId, lang, t }: Props) {
+export function RiddleView({ riddle, status, onSolve, onGiveUp, hintsSeen, onHint, nextId, allDone, lang, t }: Props) {
   const [guess, setGuess] = useState('');
   const [wrongCount, setWrongCount] = useState(0);
   const [shaking, setShaking] = useState(false);
@@ -29,18 +32,11 @@ export function RiddleView({ riddle, status, onSolve, onGiveUp, hintsSeen, onHin
   const justSolved = endedHere === 'solved';
   // Giving up is final, so it takes a second click on a button that only appears after the first one.
   const [confirming, setConfirming] = useState(false);
-  const headingRef = useRef<HTMLHeadingElement>(null);
   const answerRef = useRef<HTMLHeadingElement>(null);
   const giveUpRef = useRef<HTMLButtonElement>(null);
   const revealRef = useRef<HTMLButtonElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const done = status !== 'unsolved';
-
-  // The link that led here is gone: without a guess field to focus, focus the heading so the page is announced.
-  useEffect(() => {
-    if (done) headingRef.current?.focus();
-    // Only on arrival: solving or giving up moves focus to the answer instead.
-  }, []);
 
   // The guess field disappears once the riddle ends: focus the answer, which screen readers then read out.
   useEffect(() => {
@@ -85,38 +81,31 @@ export function RiddleView({ riddle, status, onSolve, onGiveUp, hintsSeen, onHin
     }
   };
 
-  // Once solved or given up, Enter moves on: to the next unsolved riddle, or back to the grid if none is left.
+  // Once solved or given up, Enter moves on: to the next unsolved riddle, or to another type if none is left in this one.
   useEffect(() => {
-    if (!done) return;
+    if (!done || (!nextId && allDone)) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Enter' || event.repeat) return;
       // A focused link or button already reacts to Enter on its own.
-      if (event.target instanceof Element && event.target.closest('a, button')) return;
+      if (event.target instanceof Element && event.target.closest('a, button, summary')) return;
       event.preventDefault();
-      location.hash = nextId ? riddleHref(nextId) : gridHref;
+      location.hash = nextId ? riddleHref(nextId) : homeHref;
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [done, nextId]);
+  }, [done, nextId, allDone]);
 
   const otherTitles = riddle.title.slice(1).filter((title, i, all) => all.indexOf(title) === i);
 
   return (
-    <main className="riddle">
-      <a className="back" href={gridHref}>
-        <span aria-hidden>← </span>
-        {t.back}
-      </a>
-
-      <h1 className="sr-only" ref={headingRef} tabIndex={-1}>
+    <>
+      <h2 id="riddle-heading" className="sr-only" tabIndex={-1}>
         {t.riddleHeading(riddle.id)}
-      </h1>
+      </h2>
 
-      <div className="riddle-meta">
-        <span id="riddle-type" className={`type type-${riddle.type}`}>
-          {riddle.saga ? t.saga : t.types[riddle.type]}
-        </span>
-      </div>
+      <p id="riddle-type" className="riddle-type">
+        {riddle.saga ? t.saga : t.types[riddle.type]}
+      </p>
 
       <p id="riddle-emojis" className={`riddle-emojis${justSolved ? ' pop' : ''}`}>
         {riddle.emojis}
@@ -146,7 +135,7 @@ export function RiddleView({ riddle, status, onSolve, onGiveUp, hintsSeen, onHin
       </p>
 
       {done ? (
-        <section className={`answer${status === 'givenUp' ? ' given-up' : ''}${endedHere ? ' reveal' : ''}`}>
+        <div className={`answer${endedHere ? ' reveal' : ''}`}>
           {justSolved && (
             <p className="bravo">
               <span aria-hidden>🎉 </span>
@@ -155,9 +144,9 @@ export function RiddleView({ riddle, status, onSolve, onGiveUp, hintsSeen, onHin
           )}
           {status === 'givenUp' && <p className="answer-was">{t.answerWas}</p>}
           <div className="answer-heading">
-            <h2 className="answer-title" ref={answerRef} tabIndex={-1}>
+            <h3 className="answer-title" ref={answerRef} tabIndex={-1}>
               {originalTitle(riddle)}
-            </h2>
+            </h3>
             <a
               className="wiki"
               href={wikipediaUrl(riddle, lang)}
@@ -181,13 +170,18 @@ export function RiddleView({ riddle, status, onSolve, onGiveUp, hintsSeen, onHin
                 <span aria-hidden>{"\u00a0"}→</span>
               </a>
             ) : (
-              <p className="all-solved">{status === 'solved' ? t.allSolved : t.noneLeft}</p>
+              <>
+                <p className="all-solved">{status === 'solved' ? t.allSolved : t.noneLeft}</p>
+                {!allDone && (
+                  <a className="button primary" href={homeHref}>
+                    {t.anotherRiddle}
+                    <span aria-hidden>{"\u00a0"}→</span>
+                  </a>
+                )}
+              </>
             )}
-            <a className="button" href={gridHref}>
-              {t.back}
-            </a>
           </div>
-        </section>
+        </div>
       ) : (
         <form className="guess" onSubmit={submit}>
           <input
@@ -199,7 +193,6 @@ export function RiddleView({ riddle, status, onSolve, onGiveUp, hintsSeen, onHin
             placeholder={t.placeholder}
             aria-label={t.placeholder}
             aria-describedby="riddle-type riddle-emojis"
-            autoFocus
             autoComplete="off"
             autoCorrect="off"
             autoCapitalize="off"
@@ -238,7 +231,7 @@ export function RiddleView({ riddle, status, onSolve, onGiveUp, hintsSeen, onHin
                 {t.giveUp}
               </button>
             )}
-            {/* Leaves the riddle unsolved: it stays in the grid to come back to later. */}
+            {/* Leaves the riddle unsolved: it stays in the grid below to come back to later. */}
             {nextId && (
               <a className="link-button" href={riddleHref(nextId)}>
                 {t.skip}
@@ -248,6 +241,6 @@ export function RiddleView({ riddle, status, onSolve, onGiveUp, hintsSeen, onHin
           </div>
         </form>
       )}
-    </main>
+    </>
   );
 }
