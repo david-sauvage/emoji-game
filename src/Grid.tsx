@@ -66,6 +66,7 @@ export function Grid({ riddles, statusOf, filters, onFiltersChange, onOpen, t }:
               <li key={r.id}>
                 <a className={`card${cardClass}`} href={riddleHref(r.id)} onClick={onOpen}>
                   <span className="card-emojis">{r.emojis}</span>
+                  {status !== 'unsolved' && <span className="card-title">{originalTitle(r)}</span>}
                   <span className="card-footer">
                     <span className={`type type-${r.type}`}>{r.saga ? t.saga : t.types[r.type]}</span>
                     {status === 'solved' && (
@@ -76,7 +77,6 @@ export function Grid({ riddles, statusOf, filters, onFiltersChange, onOpen, t }:
                     )}
                     {status === 'givenUp' && <span className="sr-only">{t.givenUpMark}</span>}
                   </span>
-                  {status !== 'unsolved' && <span className="card-title">{originalTitle(r)}</span>}
                 </a>
               </li>
             );

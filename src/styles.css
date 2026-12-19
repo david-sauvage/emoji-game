@@ -103,6 +103,7 @@ button {
   font-size: 1.25rem;
   text-decoration: none;
   letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 
 .brand span {
@@ -116,6 +117,10 @@ button {
   border-radius: 999px;
   padding: 6px 14px;
   font-size: 0.875rem;
+}
+
+.lang:hover {
+  border-color: var(--field);
 }
 
 /* Progress */
@@ -169,12 +174,12 @@ button {
 
 .segmented {
   display: inline-flex;
+  flex-wrap: wrap; /* with enlarged text, every option stays visible */
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 24px;
   padding: 3px;
   max-width: 100%;
-  overflow-x: auto;
 }
 
 .segmented button {
@@ -185,6 +190,10 @@ button {
   font-size: 0.875rem;
   white-space: nowrap;
   color: var(--muted);
+}
+
+.segmented button:hover {
+  color: var(--ink);
 }
 
 .segmented button[aria-pressed='true'] {
@@ -225,10 +234,17 @@ button {
   -webkit-tap-highlight-color: transparent;
 }
 
-.card:hover,
 .card:focus-visible {
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgb(60 30 160 / 0.12);
+}
+
+/* Not on touch screens, where the hover state would stick after a tap. */
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgb(60 30 160 / 0.12);
+  }
 }
 
 .card:active {
@@ -244,7 +260,15 @@ button {
   font-family: var(--emoji-font);
   font-size: 1.6rem;
   line-height: 1.3;
-  word-break: break-all;
+  line-break: anywhere; /* some emojis (♠️♦️) do not wrap otherwise */
+  text-wrap: balance; /* no lone emoji on the last line */
+}
+
+/* Black emojis (💣🖤♠️) would melt into a dark card: a thin light edge keeps their outline readable. */
+@media (prefers-color-scheme: dark) {
+  .card-emojis {
+    filter: drop-shadow(0 0 1px rgb(255 255 255 / 0.55));
+  }
 }
 
 .card-footer {
@@ -266,10 +290,11 @@ button {
 .card-title {
   font-size: 0.8rem;
   font-weight: 600;
+  line-height: 1.3;
   color: var(--muted);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 .type {
@@ -509,9 +534,19 @@ button {
 }
 
 @media (max-width: 400px) {
+  .brand {
+    font-size: 1.1rem;
+  }
   .grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
+  }
+  .segmented {
+    width: 100%;
+  }
+  .segmented button {
+    flex: 1 1 auto;
+    padding-inline: 4px;
   }
   .card {
     padding: 12px;
@@ -519,6 +554,14 @@ button {
   }
   .card-emojis {
     font-size: 1.4rem;
+  }
+}
+
+/* Larger targets for fingers. */
+@media (pointer: coarse) {
+  .lang,
+  .segmented button {
+    min-height: 40px;
   }
 }
 
