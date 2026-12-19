@@ -10,6 +10,8 @@ function parse(hash: string): Route {
 
 export const riddleHref = (id: number) => `#/r/${id}`;
 export const homeHref = '#/';
+/** Full address of a riddle, to share it, without any tracking parameter the player arrived with. */
+export const riddleUrl = (id: number) => `${location.origin}${location.pathname}${riddleHref(id)}`;
 
 export function useRoute(): Route {
   const [route, setRoute] = useState(() => parse(location.hash));

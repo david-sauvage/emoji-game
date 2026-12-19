@@ -40,6 +40,11 @@ const fr = {
   wikipedia: 'Voir sur Wikipédia',
   next: 'Suivante',
   skip: 'Passer',
+  share: 'Partager',
+  copied: 'Lien copié',
+  shareText: ({ type, saga, emojis }: Riddle) =>
+    `${emojis} Tu devines ${saga ? 'la saga' : { Movie: 'le film', TvShow: 'la série TV', Game: 'le jeu vidéo' }[type]} ?`,
+  copyManually: "Copie ce texte pour partager l'énigme :",
   allSolved: 'Plus aucune énigme à trouver ici. Bravo !',
   noneLeft: 'Plus aucune énigme à trouver ici.',
   switchLang: 'English',
@@ -83,6 +88,11 @@ const en: typeof fr = {
   wikipedia: 'View on Wikipedia',
   next: 'Next',
   skip: 'Skip',
+  share: 'Share',
+  copied: 'Link copied',
+  shareText: ({ type, saga, emojis }) =>
+    `${emojis} Can you guess the ${saga ? 'movie saga' : { Movie: 'movie', TvShow: 'TV show', Game: 'video game' }[type]}?`,
+  copyManually: 'Copy this text to share the riddle:',
   allSolved: 'No riddle left to find here. Well done!',
   noneLeft: 'No riddle left to find here.',
   switchLang: 'Français',

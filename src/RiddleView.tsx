@@ -3,7 +3,8 @@ import type { Lang, Messages } from './i18n';
 import { isCorrectGuess } from './matching';
 import type { Status } from './progress';
 import { hintsOf, originalTitle, wikipediaUrl, type Hint, type Riddle } from './riddles';
-import { homeHref, riddleHref } from './route';
+import { homeHref, riddleHref, riddleUrl } from './route';
+import { shareRiddle } from './share';
 
 interface Props {
   riddle: Riddle;
@@ -25,8 +26,15 @@ export function RiddleView({ riddle, status, onSolve, onGiveUp, hintsSeen, onHin
   const [wrongCount, setWrongCount] = useState(0);
   const [shaking, setShaking] = useState(false);
   // Last thing to announce while playing; the count makes the same message announced again.
-  const [lastEvent, setLastEvent] = useState<{ kind: 'wrong' | 'hint'; count: number } | null>(null);
-  const announce = (kind: 'wrong' | 'hint') => setLastEvent((e) => ({ kind, count: (e?.count ?? 0) + 1 }));
+  const [lastEvent, setLastEvent] = useState<{ kind: 'wrong' | 'hint' | 'copied'; count: number } | null>(null);
+  const announce = (kind: 'wrong' | 'hint' | 'copied') => setLastEvent((e) => ({ kind, count: (e?.count ?? 0) + 1 }));
+  // The share button briefly says that the link was copied.
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (!copied) return;
+    const timer = setTimeout(() => setCopied(false), 2500);
+    return () => clearTimeout(timer);
+  }, [copied]);
   // How the riddle ended during this visit: celebrate or announce only then, not when reopening it.
   const [endedHere, setEndedHere] = useState<Status | null>(null);
   const justSolved = endedHere === 'solved';
@@ -63,8 +71,16 @@ export function RiddleView({ riddle, status, onSolve, onGiveUp, hintsSeen, onHin
     inputRef.current?.focus();
   };
 
+  const share = async () => {
+    const outcome = await shareRiddle(t.shareText(riddle), riddleUrl(riddle.id), t.copyManually);
+    if (outcome !== 'copied') return;
+    setCopied(true);
+    announce('copied');
+  };
+
   const giveUp = () => {
     setEndedHere('givenUp');
+    setLastEvent(null);
     onGiveUp(riddle.id);
   };
 
@@ -73,6 +89,7 @@ export function RiddleView({ riddle, status, onSolve, onGiveUp, hintsSeen, onHin
     if (!guess.trim()) return;
     if (isCorrectGuess(guess, riddle)) {
       setEndedHere('solved');
+      setLastEvent(null);
       onSolve(riddle.id);
     } else {
       setWrongCount((n) => n + 1);
@@ -94,6 +111,12 @@ export function RiddleView({ riddle, status, onSolve, onGiveUp, hintsSeen, onHin
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [done, nextId, allDone]);
+
+  const shareButton = (
+    <button className="link-button" type="button" onClick={share}>
+      {copied ? t.copied : t.share}
+    </button>
+  );
 
   const otherTitles = riddle.title.slice(1).filter((title, i, all) => all.indexOf(title) === i);
 
@@ -121,16 +144,18 @@ export function RiddleView({ riddle, status, onSolve, onGiveUp, hintsSeen, onHin
 
       {/* One status region that stays in the page, so every message is announced, even the same one twice. */}
       <p className="sr-only" role="status">
-        <span key={endedHere ?? lastEvent?.count ?? 0}>
-          {justSolved
-            ? t.right
-            : endedHere === 'givenUp'
-              ? t.answerWas
-              : lastEvent?.kind === 'wrong'
-                ? t.wrong
-                : lastEvent?.kind === 'hint' && shownHints.length > 0
-                  ? hintText(shownHints[shownHints.length - 1])
-                  : ''}
+        <span key={lastEvent?.count ?? endedHere ?? 0}>
+          {lastEvent?.kind === 'copied'
+            ? t.copied
+            : justSolved
+              ? t.right
+              : endedHere === 'givenUp'
+                ? t.answerWas
+                : lastEvent?.kind === 'wrong'
+                  ? t.wrong
+                  : lastEvent?.kind === 'hint' && shownHints.length > 0
+                    ? hintText(shownHints[shownHints.length - 1])
+                    : ''}
         </span>
       </p>
 
@@ -180,6 +205,7 @@ export function RiddleView({ riddle, status, onSolve, onGiveUp, hintsSeen, onHin
                 )}
               </>
             )}
+            {shareButton}
           </div>
         </div>
       ) : (
@@ -231,6 +257,7 @@ export function RiddleView({ riddle, status, onSolve, onGiveUp, hintsSeen, onHin
                 {t.giveUp}
               </button>
             )}
+            {shareButton}
             {/* Leaves the riddle unsolved: it stays in the grid below to come back to later. */}
             {nextId && (
               <a className="link-button" href={riddleHref(nextId)}>
