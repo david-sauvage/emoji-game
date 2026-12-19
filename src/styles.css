@@ -110,6 +110,37 @@ button {
   margin-right: 4px;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.contribute {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0 8px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.contribute:hover {
+  color: var(--ink);
+}
+
+/* On a phone, the icon alone. */
+@media (max-width: 600px) {
+  .contribute-label {
+    display: none;
+  }
+}
+
 .lang {
   border: 1px solid var(--line);
   background: var(--surface);
@@ -538,11 +569,22 @@ button {
   }
 }
 
+/* No room for the decorative emojis beside the header's actions. */
+@media (max-width: 359px) {
+  .brand span {
+    display: none;
+  }
+}
+
 /* Larger targets for fingers. */
 @media (pointer: coarse) {
   .lang,
+  .contribute,
   .segmented button {
     min-height: 40px;
+  }
+  .contribute {
+    min-width: 40px;
   }
 }
 

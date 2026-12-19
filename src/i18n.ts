@@ -44,6 +44,7 @@ const fr = {
   noneLeft: 'Plus aucune énigme à trouver ici.',
   switchLang: 'English',
   notFound: "Cette énigme n'existe pas.",
+  contribute: 'Proposer une énigme',
   flagCredits: 'Drapeaux sous Windows :',
 };
 
@@ -86,6 +87,7 @@ const en: typeof fr = {
   noneLeft: 'No riddle left to find here.',
   switchLang: 'Français',
   notFound: 'This riddle does not exist.',
+  contribute: 'Suggest a riddle',
   flagCredits: 'Flags on Windows:',
 };
 

@@ -34,8 +34,12 @@ _Avoid_: creator, director
 
 ### Game
 
+**Featured riddle** (_énigme à la une_):
+The riddle shown large at the top of the page, with its guess field: the one in the URL, or else the first unsolved riddle in grid order.
+_Avoid_: current riddle, riddle of the day
+
 **Grid** (_grille_):
-The view of all riddles, from which the player picks the one to try.
+The unsolved riddles, below the featured riddle, from which the player picks another one to try. Solved and given-up riddles are listed under it.
 _Avoid_: list, catalog, home
 
 **Guess** (_proposition_):
@@ -59,5 +63,5 @@ The state of a riddle for the player: unsolved, solved or given up. There is no 
 _Avoid_: found, finished, revealed
 
 **Progress** (_progression_):
-The riddles the player has solved or given up, kept on their device. Solved riddles are summed up by an overall counter and a counter per type; given-up riddles by an overall counter only.
+The riddles the player has solved or given up, kept on their device. Solved riddles are summed up by an overall counter and a counter per type; given-up riddles only by the count of their list.
 _Avoid_: score, save

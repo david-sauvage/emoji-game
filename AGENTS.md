@@ -32,7 +32,7 @@ A riddle's answer appears only once the riddle is solved or given up: never befo
 - Text colors at least 4.5:1 against `--bg` and `--surface`, field borders (`--field`) at least 3:1, in both themes. Measure the ratio before adding or changing a color.
 - A riddle's emojis are its content: they stay readable by screen readers. Decorative emojis and arrows carry `aria-hidden`.
 - Game messages go through the `role="status"` region that stays in the page.
-- On every page or state change, focus moves somewhere useful: the guess field, the page heading, the found answer, the card just left.
+- On every page or state change, focus moves somewhere useful: the guess field, the riddle's heading when it is already solved or given up, the found answer. On first opening `#/`, focus stays put, so no keyboard covers the page on a phone.
 
 ## Commits
 
